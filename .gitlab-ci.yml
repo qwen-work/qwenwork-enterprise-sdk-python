@@ -1,0 +1,6 @@
+stages: [verify]
+verify:
+  stage: verify
+  image: python:3.11-bookworm
+  script:
+    - python3 scripts/ci.py
