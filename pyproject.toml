@@ -1,0 +1,18 @@
+[build-system]
+requires = []
+build-backend = "build_backend"
+backend-path = ["."]
+
+[project]
+name = "qwenwork-enterprise"
+version = "0.1.0"
+description = "QwenWork Enterprise Admin and App Python SDK"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+qwenwork_enterprise = ["operations.json", "py.typed"]
