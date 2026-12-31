@@ -100,7 +100,11 @@ if LANG == 'python':
         lines += [f'class {cls}({parent}):', '    def __init__(self, client: Client):', '        super().__init__(client)']
         for k, v in node.items():
             if 'operationId' not in v:
-                lines.append(f"        self.{snake(k)} = {pas('.'.join(path + [k]))}Resource(client)")
+                # Keep earlier mixed-case attributes as aliases of the snake_case resource.
+                member = snake(k)
+                lines.append(f"        self.{member.lower()} = {pas('.'.join(path + [k]))}Resource(client)")
+                if member != member.lower():
+                    lines.append(f"        self.{member} = self.{member.lower()}")
         for k, o in node.items():
             if 'operationId' not in o:
                 continue
@@ -112,7 +116,10 @@ if LANG == 'python':
             pathmap = '{' + ', '.join((repr(p) + ': ' + snake(p) for p in o['pathParams'])) + '}'
             param = 'params' if o['mode'] != 'none' else 'None'
             ret = 'EventStream' if o['stream'] else f'Response[models.{n}Response]'
-            lines += [f'    def {snake(k)}(self, ' + ', '.join(args) + f') -> {ret}:', f"        return self._client.request({o['operationId']!r}, {pathmap}, {param}, options)"]
+            member = snake(k)
+            lines += [f'    def {member.lower()}(self, ' + ', '.join(args) + f') -> {ret}:', f"        return self._client.request({o['operationId']!r}, {pathmap}, {param}, options)"]
+            if member != member.lower():
+                lines.append(f'    {member} = {member.lower()}')
             if o.get('pagination') and k == 'list':
                 lines += [f'    def iterate(self, ' + ', '.join(args) + '):', f"        return self._client.iterate({o['operationId']!r}, {pathmap}, {param}, options)"]
     for plane in trees:

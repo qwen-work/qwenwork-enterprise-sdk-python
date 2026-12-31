@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
 
 class Runtime(unittest.TestCase):
 
-    def test_all_341_generated_methods_on_wire(self):
+    def test_all_generated_methods_on_wire(self):
         from urllib.parse import quote, urlsplit
         import re, keyword
         cases = json.loads((Path(__file__).parent / 'cases.json').read_text())
@@ -56,6 +56,7 @@ class Runtime(unittest.TestCase):
                 method = clients[case['plane']]
                 for part in case['resource'].split('.'):
                     name = re.sub('([a-z0-9])([A-Z])', '\\1_\\2', part)
+                    name = name.lower()
                     method = getattr(method, name + '_' if keyword.iskeyword(name) else name)
                 if case['stream']:
                     payload = b'event: agent.message\ndata: {}\n\n' if case['managed'] else b'event: done\ndata: {}\n\n'
@@ -149,6 +150,28 @@ class Runtime(unittest.TestCase):
         with self.assertRaises(APIError):
             QwenWorkApp(self.base, 'token').sessions.create({})
         self.assertEqual(len(self.server.requests), 3)
+
+    def test_optional_query_preserves_body_and_resource_alias(self):
+        admin = QwenWorkAdmin(self.base, 'key')
+        self.assertIs(admin.resolved_user_quota_queries, admin.resolved_User_Quota_Queries)
+        body = {'user_ids': ['user']}
+        self.reply()
+        admin.resolved_user_quota_queries.create(body)
+        self.reply()
+        admin.resolved_user_quota_queries.create({'query': {'quota_domain': 'all'}, 'body': body})
+        first, second = self.server.requests
+        self.assertEqual(second[1], first[1] + '?quota_domain=all')
+        self.assertEqual([json.loads(r[3]) for r in (first, second)], [body, body])
+
+    def test_manual_run_retries_with_same_key(self):
+        key = '1cda3dd7-2aee-4d48-b881-9f02658cc103'
+        self.reply(503)
+        self.reply(data={'id': 'run'})
+        result = QwenWorkApp(self.base, 'token').deployments.run('dep', options=RequestOptions(idempotency_key=key))
+        self.assertEqual(result.data['id'], 'run')
+        self.assertEqual([r[2]['idempotency-key'] for r in self.server.requests], [key, key])
+        for r in self.server.requests:
+            self.assertEqual(r[2]['anthropic-version'], '2026-10-21')
 
     def test_managed_headers_path_and_null(self):
         self.reply(data={})

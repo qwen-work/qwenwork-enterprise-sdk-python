@@ -14,7 +14,7 @@ class Contract(unittest.TestCase):
         ops = json.loads((ROOT / 'openapi/operations.json').read_text())
         selected = json.loads((ROOT / 'openapi/selection.json').read_text())
         models = json.loads((ROOT / 'openapi/normalized.json').read_text())
-        self.assertEqual(len(ops), 341)
+        self.assertEqual(len(ops), 480)
         self.assertEqual({(x['source'], x['operationId'], x['path'], x['method']) for x in ops}, {(x['source'], x['operationId'], x['path'], x['method']) for x in selected})
         for op in ops:
             with self.subTest(operation=op['operationId']):

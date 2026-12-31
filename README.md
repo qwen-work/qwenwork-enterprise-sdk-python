@@ -73,6 +73,21 @@ app.sessions.events.send(session["id"], {
 
 需要动态提供凭据时，使用 `QwenWorkApp(base_url, token_provider=get_access_token)`，其中 `get_access_token()` 是应用自己的同步回调，返回 Token。它与 `access_token` 二选一；SDK 不负责申请或刷新 Token，401/403 不会触发身份切换。
 
+## 查看部署和运行记录
+
+在上面的 `with` 块内，使用同一用户的客户端查询智能体的部署及运行记录。
+
+```python
+page = app.deployments.list({"agent_id": agent["id"], "limit": 10}).data
+if page.get("data"):
+    runs = app.deployment_runs.list({
+        "deployment_id": page["data"][0]["id"], "limit": 10,
+    })
+    print(runs.data["data"])
+```
+
+创建会话、发送事件和手动运行部署支持可选幂等键。通过 `options=RequestOptions(idempotency_key=key)` 传入非零 UUID，每次新操作生成一个，重试同一请求时复用原值。省略幂等键时，SDK 不会自动重试这些写入。
+
 ## 读取流式事件
 
 ```python
@@ -88,7 +103,7 @@ with app.sessions.events.stream(
 
 未知事件类型会被保留。使用 `stream.last_event_id` 保存恢复检查点，通过 `RequestOptions(last_event_id=checkpoint)` 重新订阅；该检查点与 `frame["data"]["id"]` 中的事件 ID 不同。处理完事件再继续迭代，按事件 ID 去重，并保存检查点。
 
-SDK 不会自动重连或重发消息。退出循环后关闭流只结束订阅，不会取消服务端任务。正常 EOF 只表示订阅关闭，需要结合会话状态和事件判断任务结果。历史事件使用 `app.sessions.events.list(session_id)`。
+事件流断开时，SDK 不会自动重连或重发消息。退出循环后关闭流只结束订阅，不会取消服务端任务。正常 EOF 只表示订阅关闭，需要结合会话状态和事件判断任务结果。历史事件使用 `app.sessions.events.list(session_id)`。
 
 ## 使用异步客户端
 

@@ -3,6 +3,55 @@ from __future__ import annotations
 from typing import Any
 from .core import Client, Resource, UploadResource, RequestOptions, Response, EventStream
 from . import models
+class AppDeploymentsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AppDeploymentsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsListResponse]:
+        return self._client.request('appClaudeListDeployments', {}, params, options)
+    def iterate(self, params: models.AppDeploymentsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('appClaudeListDeployments', {}, params, options)
+    def create(self, params: models.AppDeploymentsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsCreateResponse]:
+        return self._client.request('appClaudeCreateDeployment', {}, params, options)
+    def retrieve(self, deployment_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsRetrieveResponse]:
+        return self._client.request('appClaudeGetDeployment', {'deployment_id': deployment_id}, None, options)
+    def update(self, deployment_id: str | int, params: models.AppDeploymentsUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsUpdateResponse]:
+        return self._client.request('appClaudeUpdateDeployment', {'deployment_id': deployment_id}, params, options)
+    def archive(self, deployment_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsArchiveResponse]:
+        return self._client.request('appClaudeArchiveDeployment', {'deployment_id': deployment_id}, None, options)
+    def pause(self, deployment_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsPauseResponse]:
+        return self._client.request('appClaudePauseDeployment', {'deployment_id': deployment_id}, None, options)
+    def run(self, deployment_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsRunResponse]:
+        return self._client.request('appClaudeRunDeployment', {'deployment_id': deployment_id}, None, options)
+    def unpause(self, deployment_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentsUnpauseResponse]:
+        return self._client.request('appClaudeUnpauseDeployment', {'deployment_id': deployment_id}, None, options)
+class AppDeploymentRunsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AppDeploymentRunsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentRunsListResponse]:
+        return self._client.request('appClaudeListDeploymentRuns', {}, params, options)
+    def iterate(self, params: models.AppDeploymentRunsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('appClaudeListDeploymentRuns', {}, params, options)
+    def retrieve(self, deployment_run_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDeploymentRunsRetrieveResponse]:
+        return self._client.request('appClaudeGetDeploymentRun', {'deployment_run_id': deployment_run_id}, None, options)
+class AppSessionsReadPositionResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def update(self, session_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppSessionsReadPositionUpdateResponse]:
+        return self._client.request('appManagedReadPosition', {'session_id': session_id}, None, options)
+class AppSessionsRecentResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AppSessionsRecentListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppSessionsRecentListResponse]:
+        return self._client.request('appClaudeListRecentSessions', {}, params, options)
+    def iterate(self, params: models.AppSessionsRecentListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('appClaudeListRecentSessions', {}, params, options)
+class AppSessionsPinnedResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AppSessionsPinnedListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppSessionsPinnedListResponse]:
+        return self._client.request('appClaudeListPinnedSessions', {}, params, options)
+    def iterate(self, params: models.AppSessionsPinnedListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('appClaudeListPinnedSessions', {}, params, options)
 class AppSessionsEventsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -18,6 +67,10 @@ class AppSessionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.events = AppSessionsEventsResource(client)
+        self.pinned = AppSessionsPinnedResource(client)
+        self.recent = AppSessionsRecentResource(client)
+        self.read_position = AppSessionsReadPositionResource(client)
+        self.read_Position = self.read_position
     def list(self, params: models.AppSessionsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppSessionsListResponse]:
         return self._client.request('appClaudeListSessions', {}, params, options)
     def iterate(self, params: models.AppSessionsListParams | None = None, *, options: RequestOptions | None = None):
@@ -39,6 +92,8 @@ class AppAgentsResource(Resource):
         return self._client.iterate('appClaudeListAgents', {}, params, options)
     def retrieve(self, agent_id: str | int, params: models.AppAgentsRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAgentsRetrieveResponse]:
         return self._client.request('appClaudeGetAgent', {'agent_id': agent_id}, params, options)
+    def preflight(self, params: models.AppAgentsPreflightParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAgentsPreflightResponse]:
+        return self._client.request('appClaudePreflightAgent', {}, params, options)
 class AppFeedbackImagesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -58,6 +113,102 @@ class AppFeedbackResource(Resource):
         self.images = AppFeedbackImagesResource(client)
     def create(self, params: models.AppFeedbackCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppFeedbackCreateResponse]:
         return self._client.request('appCreateFeedback', {}, params, options)
+class AppDriveRecentAccessesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AppDriveRecentAccessesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveRecentAccessesListResponse]:
+        return self._client.request('app-get-recent-accesses', {}, params, options)
+    def iterate(self, params: models.AppDriveRecentAccessesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('app-get-recent-accesses', {}, params, options)
+    def delete(self, resource_type: str | int, resource_id: str | int, params: models.AppDriveRecentAccessesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveRecentAccessesDeleteResponse]:
+        return self._client.request('app-delete-recent-accesses-resource_type-resource_id', {'resource_type': resource_type, 'resource_id': resource_id}, params, options)
+class AppDriveCollabLinksResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, space: str | int, collection: str | int, params: models.AppDriveCollabLinksCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabLinksCreateResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/links', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabImportsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, space: str | int, collection: str | int, params: models.AppDriveCollabImportsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabImportsCreateResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/imports', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabFilesDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, space: str | int, collection: str | int, params: models.AppDriveCollabFilesDownloadRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabFilesDownloadRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/files/download', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabFilesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.download = AppDriveCollabFilesDownloadResource(client)
+class AppDriveCollabDirectoriesChildrenResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, space: str | int, collection: str | int, params: models.AppDriveCollabDirectoriesChildrenListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabDirectoriesChildrenListResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/directories/children', {'space': space, 'collection': collection}, params, options)
+    def iterate(self, space: str | int, collection: str | int, params: models.AppDriveCollabDirectoriesChildrenListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/directories/children', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabDirectoriesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.children = AppDriveCollabDirectoriesChildrenResource(client)
+    def create(self, space: str | int, collection: str | int, params: models.AppDriveCollabDirectoriesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabDirectoriesCreateResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/directories', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabUploadsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def delete(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabUploadsDeleteResponse]:
+        return self._client.request('barn.DELETE./api/openapi/app/v1/drive/collab/:space/uploads/:id', {'space': space, 'id': id}, None, options)
+    def retrieve(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabUploadsRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/uploads/:id', {'space': space, 'id': id}, None, options)
+    def complete(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabUploadsCompleteResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/uploads/:id/complete', {'space': space, 'id': id}, None, options)
+    def create(self, space: str | int, collection: str | int, params: models.AppDriveCollabUploadsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabUploadsCreateResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/uploads', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabEntriesPreviewResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, space: str | int, id: str | int, params: models.AppDriveCollabEntriesPreviewRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesPreviewRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/preview', {'space': space, 'id': id}, params, options)
+    def refresh(self, space: str | int, id: str | int, params: models.AppDriveCollabEntriesPreviewRefreshParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesPreviewRefreshResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/entries/:id/preview/refresh', {'space': space, 'id': id}, params, options)
+class AppDriveCollabEntriesLearningResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesLearningRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/learning', {'space': space, 'id': id}, None, options)
+class AppDriveCollabEntriesDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesDownloadRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/download', {'space': space, 'id': id}, None, options)
+class AppDriveCollabEntriesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.download = AppDriveCollabEntriesDownloadResource(client)
+        self.learning = AppDriveCollabEntriesLearningResource(client)
+        self.preview = AppDriveCollabEntriesPreviewResource(client)
+    def search(self, space: str | int, params: models.AppDriveCollabEntriesSearchParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesSearchResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/entries/search', {'space': space}, params, options)
+    def retrieve(self, space: str | int, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesRetrieveResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id', {'space': space, 'id': id}, None, options)
+    def list(self, space: str | int, collection: str | int, params: models.AppDriveCollabEntriesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesListResponse]:
+        return self._client.request('barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/entries', {'space': space, 'collection': collection}, params, options)
+    def copy(self, space: str | int, collection: str | int, params: models.AppDriveCollabEntriesCopyParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesCopyResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/copy', {'space': space, 'collection': collection}, params, options)
+    def delete(self, space: str | int, collection: str | int, params: models.AppDriveCollabEntriesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesDeleteResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/delete', {'space': space, 'collection': collection}, params, options)
+    def move(self, space: str | int, collection: str | int, params: models.AppDriveCollabEntriesMoveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCollabEntriesMoveResponse]:
+        return self._client.request('barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/move', {'space': space, 'collection': collection}, params, options)
+class AppDriveCollabResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.entries = AppDriveCollabEntriesResource(client)
+        self.uploads = AppDriveCollabUploadsResource(client)
+        self.directories = AppDriveCollabDirectoriesResource(client)
+        self.files = AppDriveCollabFilesResource(client)
+        self.imports = AppDriveCollabImportsResource(client)
+        self.links = AppDriveCollabLinksResource(client)
 class AppDriveSharesPreviewResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -132,6 +283,11 @@ class AppDriveDirectUploadsResource(Resource):
         return self._client.request('appCancelDriveDirectUpload', {'session_id': session_id}, None, options)
     def complete(self, session_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveDirectUploadsCompleteResponse]:
         return self._client.request('appCompleteDriveDirectUpload', {'session_id': session_id}, None, options)
+class AppDriveArtifactsAccessResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, resource_type: str | int, resource_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsAccessCreateResponse]:
+        return self._client.request('app-post-artifacts-resource_type-resource_id-access', {'resource_type': resource_type, 'resource_id': resource_id}, None, options)
 class AppDriveArtifactsShareResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -159,10 +315,12 @@ class AppDriveArtifactsDownloadResource(Resource):
 class AppDriveArtifactsThumbnailsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-    def batch_Create(self, params: models.AppDriveArtifactsThumbnailsBatchCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsThumbnailsBatchCreateResponse]:
+    def batch_create(self, params: models.AppDriveArtifactsThumbnailsBatchCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsThumbnailsBatchCreateResponse]:
         return self._client.request('app-post-artifacts-thumbnails-batch-create', {}, params, options)
-    def batch_Get(self, params: models.AppDriveArtifactsThumbnailsBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsThumbnailsBatchGetResponse]:
+    batch_Create = batch_create
+    def batch_get(self, params: models.AppDriveArtifactsThumbnailsBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsThumbnailsBatchGetResponse]:
         return self._client.request('app-post-artifacts-thumbnails-batch-get', {}, params, options)
+    batch_Get = batch_get
 class AppDriveArtifactsThumbnailOperationsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -173,8 +331,9 @@ class AppDriveArtifactsFavoritesResource(Resource):
         super().__init__(client)
     def update(self, params: models.AppDriveArtifactsFavoritesUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsFavoritesUpdateResponse]:
         return self._client.request('app-put-artifacts-favorites', {}, params, options)
-    def batch_Get(self, params: models.AppDriveArtifactsFavoritesBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsFavoritesBatchGetResponse]:
+    def batch_get(self, params: models.AppDriveArtifactsFavoritesBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsFavoritesBatchGetResponse]:
         return self._client.request('app-post-artifacts-favorites-batch-get', {}, params, options)
+    batch_Get = batch_get
 class AppDriveArtifactsCategoriesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -190,8 +349,9 @@ class AppDriveArtifactsAccessesResource(Resource):
         super().__init__(client)
     def create(self, params: models.AppDriveArtifactsAccessesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsAccessesCreateResponse]:
         return self._client.request('app-post-artifacts-accesses', {}, params, options)
-    def batch_Get(self, params: models.AppDriveArtifactsAccessesBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsAccessesBatchGetResponse]:
+    def batch_get(self, params: models.AppDriveArtifactsAccessesBatchGetParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsAccessesBatchGetResponse]:
         return self._client.request('app-post-artifacts-accesses-batch-get', {}, params, options)
+    batch_Get = batch_get
 class AppDriveArtifactsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -199,12 +359,14 @@ class AppDriveArtifactsResource(Resource):
         self.capabilities = AppDriveArtifactsCapabilitiesResource(client)
         self.categories = AppDriveArtifactsCategoriesResource(client)
         self.favorites = AppDriveArtifactsFavoritesResource(client)
-        self.thumbnail_Operations = AppDriveArtifactsThumbnailOperationsResource(client)
+        self.thumbnail_operations = AppDriveArtifactsThumbnailOperationsResource(client)
+        self.thumbnail_Operations = self.thumbnail_operations
         self.thumbnails = AppDriveArtifactsThumbnailsResource(client)
         self.download = AppDriveArtifactsDownloadResource(client)
         self.origin = AppDriveArtifactsOriginResource(client)
         self.preview = AppDriveArtifactsPreviewResource(client)
         self.share = AppDriveArtifactsShareResource(client)
+        self.access = AppDriveArtifactsAccessResource(client)
     def list(self, params: models.AppDriveArtifactsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveArtifactsListResponse]:
         return self._client.request('app-get-artifacts', {}, params, options)
     def iterate(self, params: models.AppDriveArtifactsListParams | None = None, *, options: RequestOptions | None = None):
@@ -219,24 +381,53 @@ class AppDriveResource(UploadResource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.artifacts = AppDriveArtifactsResource(client)
-        self.direct_Uploads = AppDriveDirectUploadsResource(client)
+        self.direct_uploads = AppDriveDirectUploadsResource(client)
+        self.direct_Uploads = self.direct_uploads
         self.directories = AppDriveDirectoriesResource(client)
         self.files = AppDriveFilesResource(client)
         self.quota = AppDriveQuotaResource(client)
         self.search = AppDriveSearchResource(client)
         self.shares = AppDriveSharesResource(client)
+        self.collab = AppDriveCollabResource(client)
+        self.recent_accesses = AppDriveRecentAccessesResource(client)
+        self.recent_Accesses = self.recent_accesses
     def copy(self, path: str | int, params: models.AppDriveCopyParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppDriveCopyResponse]:
         return self._client.request('app-post-copy-path', {'path': path}, params, options)
 class AppQuotaResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-    def retrieve(self, *, options: RequestOptions | None = None) -> Response[models.AppQuotaRetrieveResponse]:
-        return self._client.request('consoleGetPersonalQuota', {}, None, options)
+    def retrieve(self, params: models.AppQuotaRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppQuotaRetrieveResponse]:
+        return self._client.request('consoleGetPersonalQuota', {}, params, options)
 class AppBillingsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
     def list(self, params: models.AppBillingsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppBillingsListResponse]:
         return self._client.request('appListBillingHistory', {}, params, options)
+class AppAiAssetsUpdatesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def query(self, params: models.AppAiAssetsUpdatesQueryParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsUpdatesQueryResponse]:
+        return self._client.request('appQueryAIAssetUpdates', {}, params, options)
+class AppAiAssetsPersonalSkillsUploadCredentialsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsPersonalSkillsUploadCredentialsCreateResponse]:
+        return self._client.request('appUploadPersonalSkill', {}, None, options)
+class AppAiAssetsPersonalSkillsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.upload_credentials = AppAiAssetsPersonalSkillsUploadCredentialsResource(client)
+        self.upload_Credentials = self.upload_credentials
+    def list(self, params: models.AppAiAssetsPersonalSkillsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsPersonalSkillsListResponse]:
+        return self._client.request('appListPersonalSkills', {}, params, options)
+    def iterate(self, params: models.AppAiAssetsPersonalSkillsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('appListPersonalSkills', {}, params, options)
+    def create(self, params: models.AppAiAssetsPersonalSkillsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsPersonalSkillsCreateResponse]:
+        return self._client.request('appCreatePersonalSkill', {}, params, options)
+    def delete(self, id: str | int, params: models.AppAiAssetsPersonalSkillsDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsPersonalSkillsDeleteResponse]:
+        return self._client.request('appDeletePersonalSkill', {'id': id}, params, options)
+    def retrieve(self, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsPersonalSkillsRetrieveResponse]:
+        return self._client.request('appGetPersonalSkill', {'id': id}, None, options)
 class AppAiAssetsSkillsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -254,7 +445,8 @@ class AppAiAssetsSkillSubmissionsUploadCredentialsResource(Resource):
 class AppAiAssetsSkillSubmissionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.upload_Credentials = AppAiAssetsSkillSubmissionsUploadCredentialsResource(client)
+        self.upload_credentials = AppAiAssetsSkillSubmissionsUploadCredentialsResource(client)
+        self.upload_Credentials = self.upload_credentials
     def list(self, params: models.AppAiAssetsSkillSubmissionsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsSkillSubmissionsListResponse]:
         return self._client.request('appListSkillSubmissions', {}, params, options)
     def iterate(self, params: models.AppAiAssetsSkillSubmissionsListParams | None = None, *, options: RequestOptions | None = None):
@@ -300,7 +492,8 @@ class AppAiAssetsExpertKitSubmissionsUploadCredentialsResource(Resource):
 class AppAiAssetsExpertKitSubmissionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.upload_Credentials = AppAiAssetsExpertKitSubmissionsUploadCredentialsResource(client)
+        self.upload_credentials = AppAiAssetsExpertKitSubmissionsUploadCredentialsResource(client)
+        self.upload_Credentials = self.upload_credentials
     def list(self, params: models.AppAiAssetsExpertKitSubmissionsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsExpertKitSubmissionsListResponse]:
         return self._client.request('appListExpertKitSubmissions', {}, params, options)
     def iterate(self, params: models.AppAiAssetsExpertKitSubmissionsListParams | None = None, *, options: RequestOptions | None = None):
@@ -333,8 +526,10 @@ class AppAiAssetsConnectorsAuthorizationAttemptsResource(Resource):
 class AppAiAssetsConnectorsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.authorization_Attempts = AppAiAssetsConnectorsAuthorizationAttemptsResource(client)
-        self.connect_Sessions = AppAiAssetsConnectorsConnectSessionsResource(client)
+        self.authorization_attempts = AppAiAssetsConnectorsAuthorizationAttemptsResource(client)
+        self.authorization_Attempts = self.authorization_attempts
+        self.connect_sessions = AppAiAssetsConnectorsConnectSessionsResource(client)
+        self.connect_Sessions = self.connect_sessions
         self.connection = AppAiAssetsConnectorsConnectionResource(client)
     def list(self, params: models.AppAiAssetsConnectorsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppAiAssetsConnectorsListResponse]:
         return self._client.request('appListAIAssetConnectors', {}, params, options)
@@ -394,8 +589,10 @@ class AppAiAssetsAgentAuthorizationsVersionsConnectorsAuthorizationAttemptsResou
 class AppAiAssetsAgentAuthorizationsVersionsConnectorsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.authorization_Attempts = AppAiAssetsAgentAuthorizationsVersionsConnectorsAuthorizationAttemptsResource(client)
-        self.connect_Sessions = AppAiAssetsAgentAuthorizationsVersionsConnectorsConnectSessionsResource(client)
+        self.authorization_attempts = AppAiAssetsAgentAuthorizationsVersionsConnectorsAuthorizationAttemptsResource(client)
+        self.authorization_Attempts = self.authorization_attempts
+        self.connect_sessions = AppAiAssetsAgentAuthorizationsVersionsConnectorsConnectSessionsResource(client)
+        self.connect_Sessions = self.connect_sessions
         self.connection = AppAiAssetsAgentAuthorizationsVersionsConnectorsConnectionResource(client)
 class AppAiAssetsAgentAuthorizationsVersionsResource(Resource):
     def __init__(self, client: Client):
@@ -408,16 +605,24 @@ class AppAiAssetsAgentAuthorizationsResource(Resource):
 class AppAiAssetsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.agent_Authorizations = AppAiAssetsAgentAuthorizationsResource(client)
+        self.agent_authorizations = AppAiAssetsAgentAuthorizationsResource(client)
+        self.agent_Authorizations = self.agent_authorizations
         self.agents = AppAiAssetsAgentsResource(client)
-        self.builtin_Connectors = AppAiAssetsBuiltinConnectorsResource(client)
+        self.builtin_connectors = AppAiAssetsBuiltinConnectorsResource(client)
+        self.builtin_Connectors = self.builtin_connectors
         self.connectors = AppAiAssetsConnectorsResource(client)
-        self.expert_Kit_Submissions = AppAiAssetsExpertKitSubmissionsResource(client)
-        self.expert_Kits = AppAiAssetsExpertKitsResource(client)
+        self.expert_kit_submissions = AppAiAssetsExpertKitSubmissionsResource(client)
+        self.expert_Kit_Submissions = self.expert_kit_submissions
+        self.expert_kits = AppAiAssetsExpertKitsResource(client)
+        self.expert_Kits = self.expert_kits
         self.installations = AppAiAssetsInstallationsResource(client)
         self.preferences = AppAiAssetsPreferencesResource(client)
-        self.skill_Submissions = AppAiAssetsSkillSubmissionsResource(client)
+        self.skill_submissions = AppAiAssetsSkillSubmissionsResource(client)
+        self.skill_Submissions = self.skill_submissions
         self.skills = AppAiAssetsSkillsResource(client)
+        self.personal_skills = AppAiAssetsPersonalSkillsResource(client)
+        self.personal_Skills = self.personal_skills
+        self.updates = AppAiAssetsUpdatesResource(client)
 class AppSchedulerTasksSessionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -453,8 +658,9 @@ class AppSchedulerTasksResource(Resource):
         return self._client.request('pause-single-scheduled-task', {'task_id': task_id}, None, options)
     def resume(self, task_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppSchedulerTasksResumeResponse]:
         return self._client.request('resume-single-scheduled-task', {'task_id': task_id}, None, options)
-    def run_Once(self, task_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppSchedulerTasksRunOnceResponse]:
+    def run_once(self, task_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppSchedulerTasksRunOnceResponse]:
         return self._client.request('run-scheduled-task-once', {'task_id': task_id}, None, options)
+    run_Once = run_once
 class AppSchedulerSessionGroupsSessionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -485,8 +691,14 @@ class AppSchedulerResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.executions = AppSchedulerExecutionsResource(client)
-        self.session_Groups = AppSchedulerSessionGroupsResource(client)
+        self.session_groups = AppSchedulerSessionGroupsResource(client)
+        self.session_Groups = self.session_groups
         self.tasks = AppSchedulerTasksResource(client)
+class AppNativeSessionsReadPositionResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def update(self, session_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppNativeSessionsReadPositionUpdateResponse]:
+        return self._client.request('update-read-position', {'session_id': session_id}, None, options)
 class AppNativeSessionsTurnsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -554,8 +766,8 @@ class AppNativeSessionsModesResource(Resource):
 class AppNativeSessionsSandboxesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-    def retrieve(self, sandbox_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AppNativeSessionsSandboxesRetrieveResponse]:
-        return self._client.request('get-sandbox-info', {'sandbox_id': sandbox_id}, None, options)
+    def retrieve(self, sandbox_id: str | int, params: models.AppNativeSessionsSandboxesRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppNativeSessionsSandboxesRetrieveResponse]:
+        return self._client.request('get-sandbox-info', {'sandbox_id': sandbox_id}, params, options)
 class AppNativeSessionsRecentResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -577,15 +789,20 @@ class AppNativeSessionsResource(Resource):
         self.recent = AppNativeSessionsRecentResource(client)
         self.sandboxes = AppNativeSessionsSandboxesResource(client)
         self.modes = AppNativeSessionsModesResource(client)
-        self.voice_Input = AppNativeSessionsVoiceInputResource(client)
+        self.voice_input = AppNativeSessionsVoiceInputResource(client)
+        self.voice_Input = self.voice_input
         self.children = AppNativeSessionsChildrenResource(client)
         self.events = AppNativeSessionsEventsResource(client)
-        self.feedback_Logs = AppNativeSessionsFeedbackLogsResource(client)
+        self.feedback_logs = AppNativeSessionsFeedbackLogsResource(client)
+        self.feedback_Logs = self.feedback_logs
         self.output = AppNativeSessionsOutputResource(client)
         self.prompts = AppNativeSessionsPromptsResource(client)
-        self.prompt_Queue = AppNativeSessionsPromptQueueResource(client)
+        self.prompt_queue = AppNativeSessionsPromptQueueResource(client)
+        self.prompt_Queue = self.prompt_queue
         self.questions = AppNativeSessionsQuestionsResource(client)
         self.turns = AppNativeSessionsTurnsResource(client)
+        self.read_position = AppNativeSessionsReadPositionResource(client)
+        self.read_Position = self.read_position
     def list(self, params: models.AppNativeSessionsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AppNativeSessionsListResponse]:
         return self._client.request('list-sessions', {}, params, options)
     def iterate(self, params: models.AppNativeSessionsListParams | None = None, *, options: RequestOptions | None = None):
@@ -611,13 +828,420 @@ class AppResource(Resource):
         super().__init__(client)
         self.native = AppNativeResource(client)
         self.scheduler = AppSchedulerResource(client)
-        self.ai_Assets = AppAiAssetsResource(client)
+        self.ai_assets = AppAiAssetsResource(client)
+        self.ai_Assets = self.ai_assets
         self.billings = AppBillingsResource(client)
         self.quota = AppQuotaResource(client)
         self.drive = AppDriveResource(client)
         self.feedback = AppFeedbackResource(client)
         self.agents = AppAgentsResource(client)
         self.sessions = AppSessionsResource(client)
+        self.deployment_runs = AppDeploymentRunsResource(client)
+        self.deployment_Runs = self.deployment_runs
+        self.deployments = AppDeploymentsResource(client)
+class AdminWebAccessPolicyGroupsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsListResponse]:
+        return self._client.request('openAPIListWebPolicyGroups', {}, None, options)
+    def create(self, params: models.AdminWebAccessPolicyGroupsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsCreateResponse]:
+        return self._client.request('openAPICreateWebPolicyGroup', {}, params, options)
+    def match(self, params: models.AdminWebAccessPolicyGroupsMatchParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsMatchResponse]:
+        return self._client.request('openAPIMatchWebPolicyGroup', {}, params, options)
+    def delete(self, group_id: str | int, params: models.AdminWebAccessPolicyGroupsDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsDeleteResponse]:
+        return self._client.request('openAPIDeleteWebPolicyGroup', {'group_id': group_id}, params, options)
+    def retrieve(self, group_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsRetrieveResponse]:
+        return self._client.request('openAPIGetWebPolicyGroup', {'group_id': group_id}, None, options)
+    def update(self, group_id: str | int, params: models.AdminWebAccessPolicyGroupsUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminWebAccessPolicyGroupsUpdateResponse]:
+        return self._client.request('openAPIUpdateWebPolicyGroup', {'group_id': group_id}, params, options)
+class AdminWebAccessResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.policy_groups = AdminWebAccessPolicyGroupsResource(client)
+        self.policy_Groups = self.policy_groups
+class AdminSpacesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AdminSpacesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSpacesListResponse]:
+        return self._client.request('openAPIListOrganizationSpaces', {}, params, options)
+    def iterate(self, params: models.AdminSpacesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListOrganizationSpaces', {}, params, options)
+    def create(self, params: models.AdminSpacesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSpacesCreateResponse]:
+        return self._client.request('openAPICreateSpaceForEmployee', {}, params, options)
+class AdminSpacePolicyMatchesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, params: models.AdminSpacePolicyMatchesRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSpacePolicyMatchesRetrieveResponse]:
+        return self._client.request('openAPIGetSpacePolicyMatch', {}, params, options)
+class AdminSpacePolicyGroupsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, *, options: RequestOptions | None = None) -> Response[models.AdminSpacePolicyGroupsListResponse]:
+        return self._client.request('openAPIListSpacePolicies', {}, None, options)
+    def save(self, params: models.AdminSpacePolicyGroupsSaveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSpacePolicyGroupsSaveResponse]:
+        return self._client.request('openAPISaveSpacePolicy', {}, params, options)
+    def delete(self, id: str | int, params: models.AdminSpacePolicyGroupsDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSpacePolicyGroupsDeleteResponse]:
+        return self._client.request('openAPIDeleteSpacePolicy', {'id': id}, params, options)
+class AdminSkillPackagesDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, resource_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminSkillPackagesDownloadRetrieveResponse]:
+        return self._client.request('openAPIDownloadSkillPackage', {'resourceId': resource_Id}, None, options)
+class AdminSkillPackagesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.download = AdminSkillPackagesDownloadResource(client)
+class AdminSessionTracesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, params: models.AdminSessionTracesRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSessionTracesRetrieveResponse]:
+        return self._client.request('openAPIGetSessionTrace', {}, params, options)
+class AdminQuotaResetCalendarResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, *, options: RequestOptions | None = None) -> Response[models.AdminQuotaResetCalendarRetrieveResponse]:
+        return self._client.request('openAPIGetQuotaCalendar', {}, None, options)
+    def update(self, params: models.AdminQuotaResetCalendarUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminQuotaResetCalendarUpdateResponse]:
+        return self._client.request('openAPIUpdateQuotaCalendar', {}, params, options)
+    def preview(self, params: models.AdminQuotaResetCalendarPreviewParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminQuotaResetCalendarPreviewResponse]:
+        return self._client.request('openAPIPreviewQuotaCalendar', {}, params, options)
+class AdminQuotaResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.reset_calendar = AdminQuotaResetCalendarResource(client)
+        self.reset_Calendar = self.reset_calendar
+class AdminPublicationRequestsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AdminPublicationRequestsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationRequestsListResponse]:
+        return self._client.request('openAPIListPublicationRequests', {}, params, options)
+    def iterate(self, params: models.AdminPublicationRequestsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListPublicationRequests', {}, params, options)
+class AdminPublicationPolicyMatchesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, params: models.AdminPublicationPolicyMatchesRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPolicyMatchesRetrieveResponse]:
+        return self._client.request('openAPIGetPublicationPolicyMatch', {}, params, options)
+class AdminPublicationPoliciesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AdminPublicationPoliciesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPoliciesListResponse]:
+        return self._client.request('openAPIListPublicationPolicies', {}, params, options)
+    def iterate(self, params: models.AdminPublicationPoliciesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListPublicationPolicies', {}, params, options)
+    def create(self, params: models.AdminPublicationPoliciesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPoliciesCreateResponse]:
+        return self._client.request('openAPICreatePublicationPolicy', {}, params, options)
+    def delete(self, policy_id: str | int, params: models.AdminPublicationPoliciesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPoliciesDeleteResponse]:
+        return self._client.request('openAPIDeletePublicationPolicy', {'policy_id': policy_id}, params, options)
+    def retrieve(self, policy_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPoliciesRetrieveResponse]:
+        return self._client.request('openAPIGetPublicationPolicy', {'policy_id': policy_id}, None, options)
+    def update(self, policy_id: str | int, params: models.AdminPublicationPoliciesUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPublicationPoliciesUpdateResponse]:
+        return self._client.request('openAPIUpdatePublicationPolicy', {'policy_id': policy_id}, params, options)
+class AdminPagesPublicationRequestsRejectionsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, page_id: str | int, approval_id: str | int, params: models.AdminPagesPublicationRequestsRejectionsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPagesPublicationRequestsRejectionsCreateResponse]:
+        return self._client.request('openAPIRejectPublicationRequest', {'page_id': page_id, 'approval_id': approval_id}, params, options)
+class AdminPagesPublicationRequestsPreviewsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, page_id: str | int, approval_id: str | int, params: models.AdminPagesPublicationRequestsPreviewsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPagesPublicationRequestsPreviewsCreateResponse]:
+        return self._client.request('openAPICreatePublicationRequestPreview', {'page_id': page_id, 'approval_id': approval_id}, params, options)
+class AdminPagesPublicationRequestsFilesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, page_id: str | int, approval_id: str | int, params: models.AdminPagesPublicationRequestsFilesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPagesPublicationRequestsFilesListResponse]:
+        return self._client.request('openAPIListPublicationRequestFiles', {'page_id': page_id, 'approval_id': approval_id}, params, options)
+    def iterate(self, page_id: str | int, approval_id: str | int, params: models.AdminPagesPublicationRequestsFilesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListPublicationRequestFiles', {'page_id': page_id, 'approval_id': approval_id}, params, options)
+class AdminPagesPublicationRequestsApprovalsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, page_id: str | int, approval_id: str | int, params: models.AdminPagesPublicationRequestsApprovalsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPagesPublicationRequestsApprovalsCreateResponse]:
+        return self._client.request('openAPIApprovePublicationRequest', {'page_id': page_id, 'approval_id': approval_id}, params, options)
+class AdminPagesPublicationRequestsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.approvals = AdminPagesPublicationRequestsApprovalsResource(client)
+        self.files = AdminPagesPublicationRequestsFilesResource(client)
+        self.previews = AdminPagesPublicationRequestsPreviewsResource(client)
+        self.rejections = AdminPagesPublicationRequestsRejectionsResource(client)
+    def retrieve(self, page_id: str | int, approval_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminPagesPublicationRequestsRetrieveResponse]:
+        return self._client.request('openAPIGetPublicationRequest', {'page_id': page_id, 'approval_id': approval_id}, None, options)
+class AdminPagesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.publication_requests = AdminPagesPublicationRequestsResource(client)
+        self.publication_Requests = self.publication_requests
+class AdminMeteringSourcesResolvedUserQuotaQueriesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, metering_source: str | int, params: models.AdminMeteringSourcesResolvedUserQuotaQueriesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesResolvedUserQuotaQueriesCreateResponse]:
+        return self._client.request('openAPIMeteringBatchUserQuotas', {'metering_source': metering_source}, params, options)
+class AdminMeteringSourcesQuotaPoliciesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, metering_source: str | int, params: models.AdminMeteringSourcesQuotaPoliciesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesQuotaPoliciesListResponse]:
+        return self._client.request('openAPIMeteringListQuotaPolicies', {'metering_source': metering_source}, params, options)
+    def iterate(self, metering_source: str | int, params: models.AdminMeteringSourcesQuotaPoliciesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIMeteringListQuotaPolicies', {'metering_source': metering_source}, params, options)
+    def create(self, metering_source: str | int, params: models.AdminMeteringSourcesQuotaPoliciesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesQuotaPoliciesCreateResponse]:
+        return self._client.request('openAPIMeteringCreateQuotaPolicy', {'metering_source': metering_source}, params, options)
+    def delete(self, metering_source: str | int, policy_Id: str | int, params: models.AdminMeteringSourcesQuotaPoliciesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesQuotaPoliciesDeleteResponse]:
+        return self._client.request('openAPIMeteringDeleteQuotaPolicy', {'metering_source': metering_source, 'policyId': policy_Id}, params, options)
+    def update(self, metering_source: str | int, policy_Id: str | int, params: models.AdminMeteringSourcesQuotaPoliciesUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesQuotaPoliciesUpdateResponse]:
+        return self._client.request('openAPIMeteringUpdateQuotaPolicy', {'metering_source': metering_source, 'policyId': policy_Id}, params, options)
+class AdminMeteringSourcesQuotaBalanceResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesQuotaBalanceRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetQuotaBalance', {'metering_source': metering_source}, None, options)
+class AdminMeteringSourcesMeteringPolicyResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesMeteringPolicyRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetMeteringPolicy', {'metering_source': metering_source}, None, options)
+class AdminMeteringSourcesIndividualQuotaConfigsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, metering_source: str | int, params: models.AdminMeteringSourcesIndividualQuotaConfigsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesIndividualQuotaConfigsListResponse]:
+        return self._client.request('openAPIMeteringListIndividualQuotas', {'metering_source': metering_source}, params, options)
+    def iterate(self, metering_source: str | int, params: models.AdminMeteringSourcesIndividualQuotaConfigsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIMeteringListIndividualQuotas', {'metering_source': metering_source}, params, options)
+    def create(self, metering_source: str | int, params: models.AdminMeteringSourcesIndividualQuotaConfigsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesIndividualQuotaConfigsCreateResponse]:
+        return self._client.request('openAPIMeteringCreateIndividualQuota', {'metering_source': metering_source}, params, options)
+    def delete(self, metering_source: str | int, user_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesIndividualQuotaConfigsDeleteResponse]:
+        return self._client.request('openAPIMeteringDeleteIndividualQuota', {'metering_source': metering_source, 'user_id': user_id}, None, options)
+    def retrieve(self, metering_source: str | int, user_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesIndividualQuotaConfigsRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetIndividualQuota', {'metering_source': metering_source, 'user_id': user_id}, None, options)
+    def update(self, metering_source: str | int, user_id: str | int, params: models.AdminMeteringSourcesIndividualQuotaConfigsUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesIndividualQuotaConfigsUpdateResponse]:
+        return self._client.request('openAPIMeteringUpdateIndividualQuota', {'metering_source': metering_source, 'user_id': user_id}, params, options)
+class AdminMeteringSourcesAnalyticsUsageMembersDailyTrendResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, user_id: str | int, params: models.AdminMeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetAnalyticsMemberDailyTrend', {'metering_source': metering_source, 'user_id': user_id}, params, options)
+class AdminMeteringSourcesAnalyticsUsageMembersResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.daily_trend = AdminMeteringSourcesAnalyticsUsageMembersDailyTrendResource(client)
+        self.daily_Trend = self.daily_trend
+    def list(self, metering_source: str | int, params: models.AdminMeteringSourcesAnalyticsUsageMembersListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsUsageMembersListResponse]:
+        return self._client.request('openAPIMeteringListAnalyticsMemberUsage', {'metering_source': metering_source}, params, options)
+    def iterate(self, metering_source: str | int, params: models.AdminMeteringSourcesAnalyticsUsageMembersListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIMeteringListAnalyticsMemberUsage', {'metering_source': metering_source}, params, options)
+class AdminMeteringSourcesAnalyticsUsageMemberExportResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, metering_source: str | int, params: models.AdminMeteringSourcesAnalyticsUsageMemberExportCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsUsageMemberExportCreateResponse]:
+        return self._client.request('openAPIMeteringExportAnalyticsMemberUsage', {'metering_source': metering_source}, params, options)
+class AdminMeteringSourcesAnalyticsUsageLatestDsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsUsageLatestDsRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetAnalyticsUsageLatestDS', {'metering_source': metering_source}, None, options)
+class AdminMeteringSourcesAnalyticsUsageDepartmentsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, metering_source: str | int, params: models.AdminMeteringSourcesAnalyticsUsageDepartmentsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsUsageDepartmentsListResponse]:
+        return self._client.request('openAPIMeteringListAnalyticsDepartmentUsage', {'metering_source': metering_source}, params, options)
+class AdminMeteringSourcesAnalyticsUsageResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.departments = AdminMeteringSourcesAnalyticsUsageDepartmentsResource(client)
+        self.latest_ds = AdminMeteringSourcesAnalyticsUsageLatestDsResource(client)
+        self.latest_Ds = self.latest_ds
+        self.member_export = AdminMeteringSourcesAnalyticsUsageMemberExportResource(client)
+        self.member_Export = self.member_export
+        self.members = AdminMeteringSourcesAnalyticsUsageMembersResource(client)
+class AdminMeteringSourcesAnalyticsDashboardOverviewResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, params: models.AdminMeteringSourcesAnalyticsDashboardOverviewRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsDashboardOverviewRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetAnalyticsOrgOverview', {'metering_source': metering_source}, params, options)
+class AdminMeteringSourcesAnalyticsDashboardLatestDsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, metering_source: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringSourcesAnalyticsDashboardLatestDsRetrieveResponse]:
+        return self._client.request('openAPIMeteringGetAnalyticsDashboardLatestDS', {'metering_source': metering_source}, None, options)
+class AdminMeteringSourcesAnalyticsDashboardResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.latest_ds = AdminMeteringSourcesAnalyticsDashboardLatestDsResource(client)
+        self.latest_Ds = self.latest_ds
+        self.overview = AdminMeteringSourcesAnalyticsDashboardOverviewResource(client)
+class AdminMeteringSourcesAnalyticsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.dashboard = AdminMeteringSourcesAnalyticsDashboardResource(client)
+        self.usage = AdminMeteringSourcesAnalyticsUsageResource(client)
+class AdminMeteringSourcesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.analytics = AdminMeteringSourcesAnalyticsResource(client)
+        self.individual_quota_configs = AdminMeteringSourcesIndividualQuotaConfigsResource(client)
+        self.individual_Quota_Configs = self.individual_quota_configs
+        self.metering_policy = AdminMeteringSourcesMeteringPolicyResource(client)
+        self.metering_Policy = self.metering_policy
+        self.quota_balance = AdminMeteringSourcesQuotaBalanceResource(client)
+        self.quota_Balance = self.quota_balance
+        self.quota_policies = AdminMeteringSourcesQuotaPoliciesResource(client)
+        self.quota_Policies = self.quota_policies
+        self.resolved_user_quota_queries = AdminMeteringSourcesResolvedUserQuotaQueriesResource(client)
+        self.resolved_User_Quota_Queries = self.resolved_user_quota_queries
+class AdminMarketsEnterpriseItemsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def rename(self, id: str | int, params: models.AdminMarketsEnterpriseItemsRenameParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminMarketsEnterpriseItemsRenameResponse]:
+        return self._client.request('openAPIRenameMarketItem', {'id': id}, params, options)
+class AdminMarketsEnterpriseResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.items = AdminMarketsEnterpriseItemsResource(client)
+class AdminMarketsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.enterprise = AdminMarketsEnterpriseResource(client)
+class AdminManagedAgentTemplatesPublishRequestsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, id: str | int, params: models.AdminManagedAgentTemplatesPublishRequestsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesPublishRequestsCreateResponse]:
+        return self._client.request('openAPIRequestManagedAgentTemplatePublish', {'id': id}, params, options)
+class AdminManagedAgentTemplatesOfflineRequestsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, id: str | int, params: models.AdminManagedAgentTemplatesOfflineRequestsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesOfflineRequestsCreateResponse]:
+        return self._client.request('openAPIRequestManagedAgentTemplateOffline', {'id': id}, params, options)
+class AdminManagedAgentTemplatesEnablementResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def update(self, id: str | int, params: models.AdminManagedAgentTemplatesEnablementUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesEnablementUpdateResponse]:
+        return self._client.request('openAPISetManagedAgentTemplateEnabled', {'id': id}, params, options)
+class AdminManagedAgentTemplatesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.enablement = AdminManagedAgentTemplatesEnablementResource(client)
+        self.offline_requests = AdminManagedAgentTemplatesOfflineRequestsResource(client)
+        self.offline_Requests = self.offline_requests
+        self.publish_requests = AdminManagedAgentTemplatesPublishRequestsResource(client)
+        self.publish_Requests = self.publish_requests
+    def list(self, params: models.AdminManagedAgentTemplatesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesListResponse]:
+        return self._client.request('openAPIListManagedAgentTemplates', {}, params, options)
+    def iterate(self, params: models.AdminManagedAgentTemplatesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListManagedAgentTemplates', {}, params, options)
+    def create(self, params: models.AdminManagedAgentTemplatesCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesCreateResponse]:
+        return self._client.request('openAPICreateManagedAgentTemplate', {}, params, options)
+    def retrieve(self, id: str | int, params: models.AdminManagedAgentTemplatesRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesRetrieveResponse]:
+        return self._client.request('openAPIGetManagedAgentTemplate', {'id': id}, params, options)
+    def update(self, id: str | int, params: models.AdminManagedAgentTemplatesUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplatesUpdateResponse]:
+        return self._client.request('openAPIUpdateManagedAgentTemplate', {'id': id}, params, options)
+class AdminManagedAgentTemplateReviewsDecisionsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, id: str | int, params: models.AdminManagedAgentTemplateReviewsDecisionsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplateReviewsDecisionsCreateResponse]:
+        return self._client.request('openAPIReviewManagedAgentTemplate', {'id': id}, params, options)
+class AdminManagedAgentTemplateReviewsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.decisions = AdminManagedAgentTemplateReviewsDecisionsResource(client)
+    def list(self, params: models.AdminManagedAgentTemplateReviewsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplateReviewsListResponse]:
+        return self._client.request('openAPIListManagedAgentTemplateReviews', {}, params, options)
+    def iterate(self, params: models.AdminManagedAgentTemplateReviewsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListManagedAgentTemplateReviews', {}, params, options)
+    def retrieve(self, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentTemplateReviewsRetrieveResponse]:
+        return self._client.request('openAPIGetManagedAgentTemplateReview', {'id': id}, None, options)
+class AdminManagedAgentFeaturePoliciesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentFeaturePoliciesListResponse]:
+        return self._client.request('openAPIListManagedAgentFeaturePolicies', {}, None, options)
+    def save(self, params: models.AdminManagedAgentFeaturePoliciesSaveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentFeaturePoliciesSaveResponse]:
+        return self._client.request('openAPISaveManagedAgentFeaturePolicy', {}, params, options)
+    def match(self, params: models.AdminManagedAgentFeaturePoliciesMatchParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentFeaturePoliciesMatchResponse]:
+        return self._client.request('openAPIMatchManagedAgentFeaturePolicy', {}, params, options)
+    def delete(self, id: str | int, params: models.AdminManagedAgentFeaturePoliciesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentFeaturePoliciesDeleteResponse]:
+        return self._client.request('openAPIDeleteManagedAgentFeaturePolicy', {'id': id}, params, options)
+class AdminExpertSuitePackagesDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, resource_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuitePackagesDownloadRetrieveResponse]:
+        return self._client.request('openAPIDownloadExpertSuitePackage', {'resourceId': resource_Id}, None, options)
+class AdminExpertSuitePackagesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.download = AdminExpertSuitePackagesDownloadResource(client)
+class AdminManagedEnvironmentsVersionsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, id: str | int, params: models.AdminManagedEnvironmentsVersionsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsVersionsListResponse]:
+        return self._client.request('openAPIListManagedEnvironmentVersions', {'id': id}, params, options)
+    def iterate(self, id: str | int, params: models.AdminManagedEnvironmentsVersionsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListManagedEnvironmentVersions', {'id': id}, params, options)
+    def retrieve(self, id: str | int, revision: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsVersionsRetrieveResponse]:
+        return self._client.request('openAPIGetManagedEnvironmentVersion', {'id': id, 'revision': revision}, None, options)
+class AdminManagedEnvironmentsVerificationResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, id: str | int, params: models.AdminManagedEnvironmentsVerificationRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsVerificationRetrieveResponse]:
+        return self._client.request('openAPIGetEnvironmentVerification', {'id': id}, params, options)
+class AdminManagedEnvironmentsArchivesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, id: str | int, params: models.AdminManagedEnvironmentsArchivesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsArchivesListResponse]:
+        return self._client.request('openAPIListEnvironmentArchives', {'id': id}, params, options)
+    def upload(self, id: str | int, params: models.AdminManagedEnvironmentsArchivesUploadParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsArchivesUploadResponse]:
+        return self._client.request('openAPIUploadEnvironmentArchive', {'id': id}, params, options)
+class AdminManagedEnvironmentsChoicesResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, params: models.AdminManagedEnvironmentsChoicesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsChoicesListResponse]:
+        return self._client.request('openAPIListManagedEnvironmentChoices', {}, params, options)
+    def iterate(self, params: models.AdminManagedEnvironmentsChoicesListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListManagedEnvironmentChoices', {}, params, options)
+class AdminManagedEnvironmentsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.choices = AdminManagedEnvironmentsChoicesResource(client)
+        self.archives = AdminManagedEnvironmentsArchivesResource(client)
+        self.verification = AdminManagedEnvironmentsVerificationResource(client)
+        self.versions = AdminManagedEnvironmentsVersionsResource(client)
+    def list(self, params: models.AdminManagedEnvironmentsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsListResponse]:
+        return self._client.request('openAPIListManagedEnvironments', {}, params, options)
+    def iterate(self, params: models.AdminManagedEnvironmentsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListManagedEnvironments', {}, params, options)
+    def create(self, params: models.AdminManagedEnvironmentsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsCreateResponse]:
+        return self._client.request('openAPICreateManagedEnvironment', {}, params, options)
+    def retrieve(self, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsRetrieveResponse]:
+        return self._client.request('openAPIGetManagedEnvironment', {'id': id}, None, options)
+    def update(self, id: str | int, params: models.AdminManagedEnvironmentsUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsUpdateResponse]:
+        return self._client.request('openAPIUpdateManagedEnvironment', {'id': id}, params, options)
+    def archive(self, id: str | int, params: models.AdminManagedEnvironmentsArchiveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsArchiveResponse]:
+        return self._client.request('openAPIArchiveManagedEnvironment', {'id': id}, params, options)
+    def publish(self, id: str | int, params: models.AdminManagedEnvironmentsPublishParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsPublishResponse]:
+        return self._client.request('openAPIPublishEnvironment', {'id': id}, params, options)
+    def verify(self, id: str | int, params: models.AdminManagedEnvironmentsVerifyParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedEnvironmentsVerifyResponse]:
+        return self._client.request('openAPIVerifyEnvironment', {'id': id}, params, options)
+class AdminConnectorUploadReviewsArtifactsDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, review_Id: str | int, artifact_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminConnectorUploadReviewsArtifactsDownloadRetrieveResponse]:
+        return self._client.request('openAPIDownloadConnectorUploadReviewPackage', {'reviewId': review_Id, 'artifactId': artifact_Id}, None, options)
+class AdminConnectorUploadReviewsArtifactsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.download = AdminConnectorUploadReviewsArtifactsDownloadResource(client)
+class AdminConnectorUploadReviewsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.artifacts = AdminConnectorUploadReviewsArtifactsResource(client)
+    def list(self, params: models.AdminConnectorUploadReviewsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminConnectorUploadReviewsListResponse]:
+        return self._client.request('openAPIListConnectorUploadReviews', {}, params, options)
+    def iterate(self, params: models.AdminConnectorUploadReviewsListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListConnectorUploadReviews', {}, params, options)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminConnectorUploadReviewsRetrieveResponse]:
+        return self._client.request('openAPIGetConnectorUploadReview', {'reviewId': review_Id}, None, options)
+    def decision(self, review_Id: str | int, params: models.AdminConnectorUploadReviewsDecisionParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminConnectorUploadReviewsDecisionResponse]:
+        return self._client.request('openAPIDecideConnectorUploadReview', {'reviewId': review_Id}, params, options)
 class AdminManagedAgentReleaseRequestsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -708,11 +1332,14 @@ class AdminTrustedDevicesBatchDeletionsResource(Resource):
 class AdminTrustedDevicesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.batch_Deletions = AdminTrustedDevicesBatchDeletionsResource(client)
+        self.batch_deletions = AdminTrustedDevicesBatchDeletionsResource(client)
+        self.batch_Deletions = self.batch_deletions
         self.export = AdminTrustedDevicesExportResource(client)
-        self.import_Template = AdminTrustedDevicesImportTemplateResource(client)
+        self.import_template = AdminTrustedDevicesImportTemplateResource(client)
+        self.import_Template = self.import_template
         self.imports = AdminTrustedDevicesImportsResource(client)
-        self.trusted_State = AdminTrustedDevicesTrustedStateResource(client)
+        self.trusted_state = AdminTrustedDevicesTrustedStateResource(client)
+        self.trusted_State = self.trusted_state
     def list(self, params: models.AdminTrustedDevicesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminTrustedDevicesListResponse]:
         return self._client.request('openAPIListTrustedDevices', {}, params, options)
     def iterate(self, params: models.AdminTrustedDevicesListParams | None = None, *, options: RequestOptions | None = None):
@@ -735,7 +1362,8 @@ class AdminTrustedDeviceRequestsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.reviews = AdminTrustedDeviceRequestsReviewsResource(client)
-        self.trusted_Devices = AdminTrustedDeviceRequestsTrustedDevicesResource(client)
+        self.trusted_devices = AdminTrustedDeviceRequestsTrustedDevicesResource(client)
+        self.trusted_Devices = self.trusted_devices
     def list(self, params: models.AdminTrustedDeviceRequestsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminTrustedDeviceRequestsListResponse]:
         return self._client.request('openAPIListTrustRequests', {}, params, options)
     def inspections(self, id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminTrustedDeviceRequestsInspectionsResponse]:
@@ -768,15 +1396,31 @@ class AdminSkillsResource(Resource):
         return self._client.request('openAPIUpdateSkill', {'resourceId': resource_Id}, params, options)
     def delete(self, resource_Id: str | int, params: models.AdminSkillsDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSkillsDeleteResponse]:
         return self._client.request('openAPIDeleteSkill', {'resourceId': resource_Id}, params, options)
+    def retrieve(self, resource_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminSkillsRetrieveResponse]:
+        return self._client.request('openAPIGetSkill', {'resourceId': resource_Id}, None, options)
+class AdminSkillUploadReviewsDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminSkillUploadReviewsDownloadRetrieveResponse]:
+        return self._client.request('openAPIDownloadSkillUploadReviewPackage', {'reviewId': review_Id}, None, options)
+class AdminSkillUploadReviewsContentResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminSkillUploadReviewsContentRetrieveResponse]:
+        return self._client.request('openAPIGetSkillUploadReviewContent', {'reviewId': review_Id}, None, options)
 class AdminSkillUploadReviewsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
+        self.content = AdminSkillUploadReviewsContentResource(client)
+        self.download = AdminSkillUploadReviewsDownloadResource(client)
     def list(self, params: models.AdminSkillUploadReviewsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSkillUploadReviewsListResponse]:
         return self._client.request('openAPIListSkillUploadReviews', {}, params, options)
     def iterate(self, params: models.AdminSkillUploadReviewsListParams | None = None, *, options: RequestOptions | None = None):
         return self._client.iterate('openAPIListSkillUploadReviews', {}, params, options)
     def decision(self, review_Id: str | int, params: models.AdminSkillUploadReviewsDecisionParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminSkillUploadReviewsDecisionResponse]:
         return self._client.request('openAPIDecideSkillUploadReview', {'reviewId': review_Id}, params, options)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminSkillUploadReviewsRetrieveResponse]:
+        return self._client.request('openAPIGetSkillUploadReview', {'reviewId': review_Id}, None, options)
 class AdminSkillPoliciesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -883,7 +1527,8 @@ class AdminPersonalizationPolicyGroupsWebPluginBundleUploadSessionsResource(Reso
 class AdminPersonalizationPolicyGroupsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.web_Plugin_Bundle_Upload_Sessions = AdminPersonalizationPolicyGroupsWebPluginBundleUploadSessionsResource(client)
+        self.web_plugin_bundle_upload_sessions = AdminPersonalizationPolicyGroupsWebPluginBundleUploadSessionsResource(client)
+        self.web_Plugin_Bundle_Upload_Sessions = self.web_plugin_bundle_upload_sessions
     def list(self, *, options: RequestOptions | None = None) -> Response[models.AdminPersonalizationPolicyGroupsListResponse]:
         return self._client.request('openAPIListPersonalizationPolicyGroups', {}, None, options)
     def create(self, params: models.AdminPersonalizationPolicyGroupsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminPersonalizationPolicyGroupsCreateResponse]:
@@ -929,15 +1574,19 @@ class AdminPersonalizationConfigsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.homepage = AdminPersonalizationConfigsHomepageResource(client)
-        self.input_Placeholder = AdminPersonalizationConfigsInputPlaceholderResource(client)
+        self.input_placeholder = AdminPersonalizationConfigsInputPlaceholderResource(client)
+        self.input_Placeholder = self.input_placeholder
         self.login = AdminPersonalizationConfigsLoginResource(client)
 class AdminPersonalizationResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.configs = AdminPersonalizationConfigsResource(client)
-        self.login_Background_Upload_Sessions = AdminPersonalizationLoginBackgroundUploadSessionsResource(client)
-        self.policy_Group_Matches = AdminPersonalizationPolicyGroupMatchesResource(client)
-        self.policy_Groups = AdminPersonalizationPolicyGroupsResource(client)
+        self.login_background_upload_sessions = AdminPersonalizationLoginBackgroundUploadSessionsResource(client)
+        self.login_Background_Upload_Sessions = self.login_background_upload_sessions
+        self.policy_group_matches = AdminPersonalizationPolicyGroupMatchesResource(client)
+        self.policy_Group_Matches = self.policy_group_matches
+        self.policy_groups = AdminPersonalizationPolicyGroupsResource(client)
+        self.policy_Groups = self.policy_groups
 class AdminOrganizationAccessDomainResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -946,7 +1595,8 @@ class AdminOrganizationAccessDomainResource(Resource):
 class AdminOrganizationResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.access_Domain = AdminOrganizationAccessDomainResource(client)
+        self.access_domain = AdminOrganizationAccessDomainResource(client)
+        self.access_Domain = self.access_domain
     def retrieve(self, *, options: RequestOptions | None = None) -> Response[models.AdminOrganizationRetrieveResponse]:
         return self._client.request('openAPIGetOrganization', {}, None, options)
     def update(self, params: models.AdminOrganizationUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminOrganizationUpdateResponse]:
@@ -999,7 +1649,8 @@ class AdminModelsConnectionTestsResource(Resource):
 class AdminModelsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.connection_Tests = AdminModelsConnectionTestsResource(client)
+        self.connection_tests = AdminModelsConnectionTestsResource(client)
+        self.connection_Tests = self.connection_tests
         self.custom = AdminModelsCustomResource(client)
         self.system = AdminModelsSystemResource(client)
 class AdminModelPoliciesResource(Resource):
@@ -1020,11 +1671,21 @@ class AdminMeteringPolicyResource(Resource):
         super().__init__(client)
     def retrieve(self, *, options: RequestOptions | None = None) -> Response[models.AdminMeteringPolicyRetrieveResponse]:
         return self._client.request('openAPIGetMeteringPolicy', {}, None, options)
+class AdminManagedAgentsPublishRequestsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, id: str | int, params: models.AdminManagedAgentsPublishRequestsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentsPublishRequestsCreateResponse]:
+        return self._client.request('openAPIRequestManagedAgentPublish', {'id': id}, params, options)
 class AdminManagedAgentsRollbackRequestsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
     def create(self, id: str | int, params: models.AdminManagedAgentsRollbackRequestsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentsRollbackRequestsCreateResponse]:
         return self._client.request('openAPIRequestManagedAgentRollback', {'id': id}, params, options)
+class AdminManagedAgentsReleaseRequestsWithdrawalsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def create(self, id: str | int, request_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentsReleaseRequestsWithdrawalsCreateResponse]:
+        return self._client.request('openAPIWithdrawManagedAgentRelease', {'id': id, 'request_id': request_id}, None, options)
 class AdminManagedAgentsReleaseRequestsDecisionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -1034,6 +1695,7 @@ class AdminManagedAgentsReleaseRequestsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.decisions = AdminManagedAgentsReleaseRequestsDecisionsResource(client)
+        self.withdrawals = AdminManagedAgentsReleaseRequestsWithdrawalsResource(client)
 class AdminManagedAgentsOfflineRequestsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -1056,9 +1718,14 @@ class AdminManagedAgentsResource(Resource):
         super().__init__(client)
         self.options = AdminManagedAgentsOptionsResource(client)
         self.versions = AdminManagedAgentsVersionsResource(client)
-        self.offline_Requests = AdminManagedAgentsOfflineRequestsResource(client)
-        self.release_Requests = AdminManagedAgentsReleaseRequestsResource(client)
-        self.rollback_Requests = AdminManagedAgentsRollbackRequestsResource(client)
+        self.offline_requests = AdminManagedAgentsOfflineRequestsResource(client)
+        self.offline_Requests = self.offline_requests
+        self.release_requests = AdminManagedAgentsReleaseRequestsResource(client)
+        self.release_Requests = self.release_requests
+        self.rollback_requests = AdminManagedAgentsRollbackRequestsResource(client)
+        self.rollback_Requests = self.rollback_requests
+        self.publish_requests = AdminManagedAgentsPublishRequestsResource(client)
+        self.publish_Requests = self.publish_requests
     def list(self, params: models.AdminManagedAgentsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminManagedAgentsListResponse]:
         return self._client.request('openAPIListManagedAgents', {}, params, options)
     def iterate(self, params: models.AdminManagedAgentsListParams | None = None, *, options: RequestOptions | None = None):
@@ -1135,12 +1802,12 @@ class AdminIndividualQuotaConfigsResource(Resource):
         return self._client.iterate('openAPIListIndividualQuotas', {}, params, options)
     def create(self, params: models.AdminIndividualQuotaConfigsCreateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsCreateResponse]:
         return self._client.request('openAPICreateIndividualQuota', {}, params, options)
-    def retrieve(self, user_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsRetrieveResponse]:
-        return self._client.request('openAPIGetIndividualQuota', {'user_id': user_id}, None, options)
+    def retrieve(self, user_id: str | int, params: models.AdminIndividualQuotaConfigsRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsRetrieveResponse]:
+        return self._client.request('openAPIGetIndividualQuota', {'user_id': user_id}, params, options)
     def update(self, user_id: str | int, params: models.AdminIndividualQuotaConfigsUpdateParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsUpdateResponse]:
         return self._client.request('openAPIUpdateIndividualQuota', {'user_id': user_id}, params, options)
-    def delete(self, user_id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsDeleteResponse]:
-        return self._client.request('openAPIDeleteIndividualQuota', {'user_id': user_id}, None, options)
+    def delete(self, user_id: str | int, params: models.AdminIndividualQuotaConfigsDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminIndividualQuotaConfigsDeleteResponse]:
+        return self._client.request('openAPIDeleteIndividualQuota', {'user_id': user_id}, params, options)
 class AdminImChannelsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -1183,7 +1850,8 @@ class AdminForceLogoutTasksResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.cancellations = AdminForceLogoutTasksCancellationsResource(client)
-        self.execution_Users = AdminForceLogoutTasksExecutionUsersResource(client)
+        self.execution_users = AdminForceLogoutTasksExecutionUsersResource(client)
+        self.execution_Users = self.execution_users
     def list(self, params: models.AdminForceLogoutTasksListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminForceLogoutTasksListResponse]:
         return self._client.request('openAPIListForceLogoutTasks', {}, params, options)
     def iterate(self, params: models.AdminForceLogoutTasksListParams | None = None, *, options: RequestOptions | None = None):
@@ -1207,15 +1875,31 @@ class AdminExpertSuitesResource(Resource):
         return self._client.request('openAPIUpdateExpertSuite', {'resourceId': resource_Id}, params, options)
     def delete(self, resource_Id: str | int, params: models.AdminExpertSuitesDeleteParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuitesDeleteResponse]:
         return self._client.request('openAPIDeleteExpertSuite', {'resourceId': resource_Id}, params, options)
+    def retrieve(self, resource_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuitesRetrieveResponse]:
+        return self._client.request('openAPIGetExpertSuite', {'resourceId': resource_Id}, None, options)
+class AdminExpertSuiteUploadReviewsDownloadResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuiteUploadReviewsDownloadRetrieveResponse]:
+        return self._client.request('openAPIDownloadExpertSuiteUploadReviewPackage', {'reviewId': review_Id}, None, options)
+class AdminExpertSuiteUploadReviewsContentResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuiteUploadReviewsContentRetrieveResponse]:
+        return self._client.request('openAPIGetExpertSuiteUploadReviewContent', {'reviewId': review_Id}, None, options)
 class AdminExpertSuiteUploadReviewsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
+        self.content = AdminExpertSuiteUploadReviewsContentResource(client)
+        self.download = AdminExpertSuiteUploadReviewsDownloadResource(client)
     def list(self, params: models.AdminExpertSuiteUploadReviewsListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuiteUploadReviewsListResponse]:
         return self._client.request('openAPIListExpertSuiteUploadReviews', {}, params, options)
     def iterate(self, params: models.AdminExpertSuiteUploadReviewsListParams | None = None, *, options: RequestOptions | None = None):
         return self._client.iterate('openAPIListExpertSuiteUploadReviews', {}, params, options)
     def decision(self, review_Id: str | int, params: models.AdminExpertSuiteUploadReviewsDecisionParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuiteUploadReviewsDecisionResponse]:
         return self._client.request('openAPIDecideExpertSuiteUploadReview', {'reviewId': review_Id}, params, options)
+    def retrieve(self, review_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminExpertSuiteUploadReviewsRetrieveResponse]:
+        return self._client.request('openAPIGetExpertSuiteUploadReview', {'reviewId': review_Id}, None, options)
 class AdminExpertSuitePoliciesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -1429,7 +2113,8 @@ class AdminAnalyticsUsageMembersDailyTrendResource(Resource):
 class AdminAnalyticsUsageMembersResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.daily_Trend = AdminAnalyticsUsageMembersDailyTrendResource(client)
+        self.daily_trend = AdminAnalyticsUsageMembersDailyTrendResource(client)
+        self.daily_Trend = self.daily_trend
     def list(self, params: models.AdminAnalyticsUsageMembersListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminAnalyticsUsageMembersListResponse]:
         return self._client.request('openAPIListAnalyticsMemberUsage', {}, params, options)
     def iterate(self, params: models.AdminAnalyticsUsageMembersListParams | None = None, *, options: RequestOptions | None = None):
@@ -1453,8 +2138,10 @@ class AdminAnalyticsUsageResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
         self.departments = AdminAnalyticsUsageDepartmentsResource(client)
-        self.latest_Ds = AdminAnalyticsUsageLatestDsResource(client)
-        self.member_Export = AdminAnalyticsUsageMemberExportResource(client)
+        self.latest_ds = AdminAnalyticsUsageLatestDsResource(client)
+        self.latest_Ds = self.latest_ds
+        self.member_export = AdminAnalyticsUsageMemberExportResource(client)
+        self.member_Export = self.member_export
         self.members = AdminAnalyticsUsageMembersResource(client)
 class AdminAnalyticsDashboardOverviewResource(Resource):
     def __init__(self, client: Client):
@@ -1469,7 +2156,8 @@ class AdminAnalyticsDashboardLatestDsResource(Resource):
 class AdminAnalyticsDashboardResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.latest_Ds = AdminAnalyticsDashboardLatestDsResource(client)
+        self.latest_ds = AdminAnalyticsDashboardLatestDsResource(client)
+        self.latest_Ds = self.latest_ds
         self.overview = AdminAnalyticsDashboardOverviewResource(client)
 class AdminAnalyticsResource(Resource):
     def __init__(self, client: Client):
@@ -1491,9 +2179,38 @@ class AdminAiLogsResource(Resource):
         return self._client.iterate('openAPIListAILogs', {}, params, options)
     def retrieve(self, event_id: str | int, params: models.AdminAiLogsRetrieveParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminAiLogsRetrieveResponse]:
         return self._client.request('openAPIGetAILog', {'event_id': event_id}, params, options)
+class AdminAdminRolesUserScopeUsersResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, role_Id: str | int, params: models.AdminAdminRolesUserScopeUsersListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesUserScopeUsersListResponse]:
+        return self._client.request('openAPIListAdminRoleScopeUsers', {'roleId': role_Id}, params, options)
+    def iterate(self, role_Id: str | int, params: models.AdminAdminRolesUserScopeUsersListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListAdminRoleScopeUsers', {'roleId': role_Id}, params, options)
+class AdminAdminRolesUserScopeResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+        self.users = AdminAdminRolesUserScopeUsersResource(client)
+    def retrieve(self, role_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesUserScopeRetrieveResponse]:
+        return self._client.request('openAPIGetAdminRoleUserScope', {'roleId': role_Id}, None, options)
+class AdminAdminRolesPermissionsResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def retrieve(self, role_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesPermissionsRetrieveResponse]:
+        return self._client.request('openAPIGetAdminRolePermissions', {'roleId': role_Id}, None, options)
+class AdminAdminRolesMembersResource(Resource):
+    def __init__(self, client: Client):
+        super().__init__(client)
+    def list(self, role_Id: str | int, params: models.AdminAdminRolesMembersListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesMembersListResponse]:
+        return self._client.request('openAPIListAdminRoleMembers', {'roleId': role_Id}, params, options)
+    def iterate(self, role_Id: str | int, params: models.AdminAdminRolesMembersListParams | None = None, *, options: RequestOptions | None = None):
+        return self._client.iterate('openAPIListAdminRoleMembers', {'roleId': role_Id}, params, options)
 class AdminAdminRolesResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
+        self.members = AdminAdminRolesMembersResource(client)
+        self.permissions = AdminAdminRolesPermissionsResource(client)
+        self.user_scope = AdminAdminRolesUserScopeResource(client)
+        self.user_Scope = self.user_scope
     def list(self, params: models.AdminAdminRolesListParams | None = None, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesListResponse]:
         return self._client.request('openAPIListAdminRoles', {}, params, options)
     def iterate(self, params: models.AdminAdminRolesListParams | None = None, *, options: RequestOptions | None = None):
@@ -1504,6 +2221,8 @@ class AdminAdminRolesResource(Resource):
         return self._client.request('openAPIUpdateAdminRole', {'roleId': role_Id}, params, options)
     def delete(self, role_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesDeleteResponse]:
         return self._client.request('openAPIDeleteAdminRole', {'roleId': role_Id}, None, options)
+    def retrieve(self, role_Id: str | int, *, options: RequestOptions | None = None) -> Response[models.AdminAdminRolesRetrieveResponse]:
+        return self._client.request('openAPIGetAdminRole', {'roleId': role_Id}, None, options)
 class AdminAdminMenuPermissionsResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
@@ -1512,63 +2231,145 @@ class AdminAdminMenuPermissionsResource(Resource):
 class AdminResource(Resource):
     def __init__(self, client: Client):
         super().__init__(client)
-        self.admin_Menu_Permissions = AdminAdminMenuPermissionsResource(client)
-        self.admin_Roles = AdminAdminRolesResource(client)
-        self.ai_Logs = AdminAiLogsResource(client)
+        self.admin_menu_permissions = AdminAdminMenuPermissionsResource(client)
+        self.admin_Menu_Permissions = self.admin_menu_permissions
+        self.admin_roles = AdminAdminRolesResource(client)
+        self.admin_Roles = self.admin_roles
+        self.ai_logs = AdminAiLogsResource(client)
+        self.ai_Logs = self.ai_logs
         self.analytics = AdminAnalyticsResource(client)
-        self.app_User_Tokens = AdminAppUserTokensResource(client)
-        self.audit_Logs = AdminAuditLogsResource(client)
-        self.client_App_Versions = AdminClientAppVersionsResource(client)
-        self.client_Downloads = AdminClientDownloadsResource(client)
-        self.client_Feedback = AdminClientFeedbackResource(client)
-        self.connector_Access_Policy = AdminConnectorAccessPolicyResource(client)
-        self.connector_Categories = AdminConnectorCategoriesResource(client)
-        self.connector_Policies = AdminConnectorPoliciesResource(client)
+        self.app_user_tokens = AdminAppUserTokensResource(client)
+        self.app_User_Tokens = self.app_user_tokens
+        self.audit_logs = AdminAuditLogsResource(client)
+        self.audit_Logs = self.audit_logs
+        self.client_app_versions = AdminClientAppVersionsResource(client)
+        self.client_App_Versions = self.client_app_versions
+        self.client_downloads = AdminClientDownloadsResource(client)
+        self.client_Downloads = self.client_downloads
+        self.client_feedback = AdminClientFeedbackResource(client)
+        self.client_Feedback = self.client_feedback
+        self.connector_access_policy = AdminConnectorAccessPolicyResource(client)
+        self.connector_Access_Policy = self.connector_access_policy
+        self.connector_categories = AdminConnectorCategoriesResource(client)
+        self.connector_Categories = self.connector_categories
+        self.connector_policies = AdminConnectorPoliciesResource(client)
+        self.connector_Policies = self.connector_policies
         self.connectors = AdminConnectorsResource(client)
         self.departments = AdminDepartmentsResource(client)
-        self.directory_Sync = AdminDirectorySyncResource(client)
-        self.environment_Packages = AdminEnvironmentPackagesResource(client)
-        self.environment_Variables = AdminEnvironmentVariablesResource(client)
-        self.expert_Suite_Categories = AdminExpertSuiteCategoriesResource(client)
-        self.expert_Suite_Policies = AdminExpertSuitePoliciesResource(client)
-        self.expert_Suite_Upload_Reviews = AdminExpertSuiteUploadReviewsResource(client)
-        self.expert_Suites = AdminExpertSuitesResource(client)
-        self.force_Logout_Tasks = AdminForceLogoutTasksResource(client)
-        self.hook_Policies = AdminHookPoliciesResource(client)
-        self.im_Channels = AdminImChannelsResource(client)
-        self.individual_Quota_Configs = AdminIndividualQuotaConfigsResource(client)
-        self.join_Requests = AdminJoinRequestsResource(client)
-        self.mail_Servers = AdminMailServersResource(client)
-        self.mail_Templates = AdminMailTemplatesResource(client)
-        self.mail_Tests = AdminMailTestsResource(client)
-        self.managed_Agent_Policies = AdminManagedAgentPoliciesResource(client)
-        self.managed_Agents = AdminManagedAgentsResource(client)
-        self.metering_Policy = AdminMeteringPolicyResource(client)
-        self.model_Policies = AdminModelPoliciesResource(client)
+        self.directory_sync = AdminDirectorySyncResource(client)
+        self.directory_Sync = self.directory_sync
+        self.environment_packages = AdminEnvironmentPackagesResource(client)
+        self.environment_Packages = self.environment_packages
+        self.environment_variables = AdminEnvironmentVariablesResource(client)
+        self.environment_Variables = self.environment_variables
+        self.expert_suite_categories = AdminExpertSuiteCategoriesResource(client)
+        self.expert_Suite_Categories = self.expert_suite_categories
+        self.expert_suite_policies = AdminExpertSuitePoliciesResource(client)
+        self.expert_Suite_Policies = self.expert_suite_policies
+        self.expert_suite_upload_reviews = AdminExpertSuiteUploadReviewsResource(client)
+        self.expert_Suite_Upload_Reviews = self.expert_suite_upload_reviews
+        self.expert_suites = AdminExpertSuitesResource(client)
+        self.expert_Suites = self.expert_suites
+        self.force_logout_tasks = AdminForceLogoutTasksResource(client)
+        self.force_Logout_Tasks = self.force_logout_tasks
+        self.hook_policies = AdminHookPoliciesResource(client)
+        self.hook_Policies = self.hook_policies
+        self.im_channels = AdminImChannelsResource(client)
+        self.im_Channels = self.im_channels
+        self.individual_quota_configs = AdminIndividualQuotaConfigsResource(client)
+        self.individual_Quota_Configs = self.individual_quota_configs
+        self.join_requests = AdminJoinRequestsResource(client)
+        self.join_Requests = self.join_requests
+        self.mail_servers = AdminMailServersResource(client)
+        self.mail_Servers = self.mail_servers
+        self.mail_templates = AdminMailTemplatesResource(client)
+        self.mail_Templates = self.mail_templates
+        self.mail_tests = AdminMailTestsResource(client)
+        self.mail_Tests = self.mail_tests
+        self.managed_agent_policies = AdminManagedAgentPoliciesResource(client)
+        self.managed_Agent_Policies = self.managed_agent_policies
+        self.managed_agents = AdminManagedAgentsResource(client)
+        self.managed_Agents = self.managed_agents
+        self.metering_policy = AdminMeteringPolicyResource(client)
+        self.metering_Policy = self.metering_policy
+        self.model_policies = AdminModelPoliciesResource(client)
+        self.model_Policies = self.model_policies
         self.models = AdminModelsResource(client)
-        self.network_Ranges = AdminNetworkRangesResource(client)
-        self.open_Platform = AdminOpenPlatformResource(client)
+        self.network_ranges = AdminNetworkRangesResource(client)
+        self.network_Ranges = self.network_ranges
+        self.open_platform = AdminOpenPlatformResource(client)
+        self.open_Platform = self.open_platform
         self.organization = AdminOrganizationResource(client)
         self.personalization = AdminPersonalizationResource(client)
-        self.policy_Delivery_Configs = AdminPolicyDeliveryConfigsResource(client)
-        self.quota_Balance = AdminQuotaBalanceResource(client)
-        self.quota_Policies = AdminQuotaPoliciesResource(client)
-        self.resolved_User_Quota_Queries = AdminResolvedUserQuotaQueriesResource(client)
-        self.resource_Uploads = AdminResourceUploadsResource(client)
-        self.seat_Requests = AdminSeatRequestsResource(client)
+        self.policy_delivery_configs = AdminPolicyDeliveryConfigsResource(client)
+        self.policy_Delivery_Configs = self.policy_delivery_configs
+        self.quota_balance = AdminQuotaBalanceResource(client)
+        self.quota_Balance = self.quota_balance
+        self.quota_policies = AdminQuotaPoliciesResource(client)
+        self.quota_Policies = self.quota_policies
+        self.resolved_user_quota_queries = AdminResolvedUserQuotaQueriesResource(client)
+        self.resolved_User_Quota_Queries = self.resolved_user_quota_queries
+        self.resource_uploads = AdminResourceUploadsResource(client)
+        self.resource_Uploads = self.resource_uploads
+        self.seat_requests = AdminSeatRequestsResource(client)
+        self.seat_Requests = self.seat_requests
         self.seats = AdminSeatsResource(client)
-        self.sensitive_Word_Libraries = AdminSensitiveWordLibrariesResource(client)
-        self.skill_Categories = AdminSkillCategoriesResource(client)
-        self.skill_Policies = AdminSkillPoliciesResource(client)
-        self.skill_Upload_Reviews = AdminSkillUploadReviewsResource(client)
+        self.sensitive_word_libraries = AdminSensitiveWordLibrariesResource(client)
+        self.sensitive_Word_Libraries = self.sensitive_word_libraries
+        self.skill_categories = AdminSkillCategoriesResource(client)
+        self.skill_Categories = self.skill_categories
+        self.skill_policies = AdminSkillPoliciesResource(client)
+        self.skill_Policies = self.skill_policies
+        self.skill_upload_reviews = AdminSkillUploadReviewsResource(client)
+        self.skill_Upload_Reviews = self.skill_upload_reviews
         self.skills = AdminSkillsResource(client)
-        self.trusted_Device_Policies = AdminTrustedDevicePoliciesResource(client)
-        self.trusted_Device_Requests = AdminTrustedDeviceRequestsResource(client)
-        self.trusted_Devices = AdminTrustedDevicesResource(client)
-        self.user_Groups = AdminUserGroupsResource(client)
-        self.user_Logs = AdminUserLogsResource(client)
+        self.trusted_device_policies = AdminTrustedDevicePoliciesResource(client)
+        self.trusted_Device_Policies = self.trusted_device_policies
+        self.trusted_device_requests = AdminTrustedDeviceRequestsResource(client)
+        self.trusted_Device_Requests = self.trusted_device_requests
+        self.trusted_devices = AdminTrustedDevicesResource(client)
+        self.trusted_Devices = self.trusted_devices
+        self.user_groups = AdminUserGroupsResource(client)
+        self.user_Groups = self.user_groups
+        self.user_logs = AdminUserLogsResource(client)
+        self.user_Logs = self.user_logs
         self.users = AdminUsersResource(client)
-        self.managed_Agent_Release_Requests = AdminManagedAgentReleaseRequestsResource(client)
+        self.managed_agent_release_requests = AdminManagedAgentReleaseRequestsResource(client)
+        self.managed_Agent_Release_Requests = self.managed_agent_release_requests
+        self.connector_upload_reviews = AdminConnectorUploadReviewsResource(client)
+        self.connector_Upload_Reviews = self.connector_upload_reviews
+        self.managed_environments = AdminManagedEnvironmentsResource(client)
+        self.managed_Environments = self.managed_environments
+        self.expert_suite_packages = AdminExpertSuitePackagesResource(client)
+        self.expert_Suite_Packages = self.expert_suite_packages
+        self.managed_agent_feature_policies = AdminManagedAgentFeaturePoliciesResource(client)
+        self.managed_Agent_Feature_Policies = self.managed_agent_feature_policies
+        self.managed_agent_template_reviews = AdminManagedAgentTemplateReviewsResource(client)
+        self.managed_Agent_Template_Reviews = self.managed_agent_template_reviews
+        self.managed_agent_templates = AdminManagedAgentTemplatesResource(client)
+        self.managed_Agent_Templates = self.managed_agent_templates
+        self.markets = AdminMarketsResource(client)
+        self.metering_sources = AdminMeteringSourcesResource(client)
+        self.metering_Sources = self.metering_sources
+        self.pages = AdminPagesResource(client)
+        self.publication_policies = AdminPublicationPoliciesResource(client)
+        self.publication_Policies = self.publication_policies
+        self.publication_policy_matches = AdminPublicationPolicyMatchesResource(client)
+        self.publication_Policy_Matches = self.publication_policy_matches
+        self.publication_requests = AdminPublicationRequestsResource(client)
+        self.publication_Requests = self.publication_requests
+        self.quota = AdminQuotaResource(client)
+        self.session_traces = AdminSessionTracesResource(client)
+        self.session_Traces = self.session_traces
+        self.skill_packages = AdminSkillPackagesResource(client)
+        self.skill_Packages = self.skill_packages
+        self.space_policy_groups = AdminSpacePolicyGroupsResource(client)
+        self.space_Policy_Groups = self.space_policy_groups
+        self.space_policy_matches = AdminSpacePolicyMatchesResource(client)
+        self.space_Policy_Matches = self.space_policy_matches
+        self.spaces = AdminSpacesResource(client)
+        self.web_access = AdminWebAccessResource(client)
+        self.web_Access = self.web_access
 class QwenWorkAdmin(AdminResource):
     def __init__(self, base_url: str, api_key: str, **kwargs):
         super().__init__(Client(base_url, api_key, plane='admin', token_provider=None, **kwargs))

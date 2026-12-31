@@ -22,7 +22,7 @@ if lang == 'python':
     with zipfile.ZipFile(wheel) as archive:
         assert not any('.env' in n or '__pycache__' in n for n in archive.namelist())
         operations = json.loads(archive.read('qwenwork_enterprise/operations.json'))
-        assert len(operations) == 341
+        assert len(operations) == 480
     target = work / 'site'
     run(sys.executable, '-m', 'pip', 'install', '--no-cache-dir', '--no-index', '--no-deps', '--target', target, wheel)
     shutil.copyfile(root / 'examples/basic.py', work / 'basic.py')
@@ -62,6 +62,6 @@ else:
     run('javac', '--release', '17', '-cp', cp, 'Example.java')
     run('java', '-cp', cp + os.pathsep + str(work), 'Example', '--offline')
     with zipfile.ZipFile(artifact) as jar:
-        assert len(json.loads(jar.read('operations.json'))) == 341
+        assert len(json.loads(jar.read('operations.json'))) == 480
     print('PASS: independent Java consumer compiled against packaged JAR and Jackson only')
 print(json.dumps({'language': lang, 'consumerDirectory': str(work), 'status': 'PASS'}))

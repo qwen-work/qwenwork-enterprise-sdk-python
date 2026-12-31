@@ -200,7 +200,12 @@ class Client:
             raise ValueError('Credential plane mismatch')
         if op['required'] and params is None:
             raise ValueError('Request parameters required')
-        inp = (dict(params) if op['mode'] == 'grouped' else {op['mode']: params}) if params is not None else {}
+        # Connector writes and quota queries gained optional query parameters.
+        # Preserve callers that pass the body directly.
+        if op.get('previousInput') == 'body' and not ('body' in params or 'query' in params):
+            inp = {'body': params}
+        else:
+            inp = (dict(params) if op['mode'] == 'grouped' else {op['mode']: params}) if params is not None else {}
         return self._request(op, path or {}, inp, opts)
 
     def _request(self, op, path, inp, opts):

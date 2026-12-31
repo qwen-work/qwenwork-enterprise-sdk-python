@@ -102,6 +102,116 @@
     "media": []
   },
   {
+    "id": "openAPIGetAdminRole",
+    "plane": "admin",
+    "resource": "adminRoles.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/admin-roles/{roleId}",
+    "path": {
+      "roleId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListAdminRoleMembers",
+    "plane": "admin",
+    "resource": "adminRoles.members.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/admin-roles/{roleId}/members",
+    "path": {
+      "roleId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetAdminRolePermissions",
+    "plane": "admin",
+    "resource": "adminRoles.permissions.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/admin-roles/{roleId}/permissions",
+    "path": {
+      "roleId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetAdminRoleUserScope",
+    "plane": "admin",
+    "resource": "adminRoles.userScope.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/admin-roles/{roleId}/user-scope",
+    "path": {
+      "roleId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListAdminRoleScopeUsers",
+    "plane": "admin",
+    "resource": "adminRoles.userScope.users.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/admin-roles/{roleId}/user-scope/users",
+    "path": {
+      "roleId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "openAPIListAILogs",
     "plane": "admin",
     "resource": "aiLogs.list",
@@ -701,7 +811,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "required",
-    "mode": "body",
+    "mode": "grouped",
     "media": [
       "application/json"
     ]
@@ -722,8 +832,8 @@
     "status": 200,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
-    "mode": "body",
+    "idempotency": "optional",
+    "mode": "grouped",
     "media": [
       "application/json"
     ]
@@ -1401,6 +1511,72 @@
     ]
   },
   {
+    "id": "openAPIGetExpertSuiteUploadReview",
+    "plane": "admin",
+    "resource": "expertSuiteUploadReviews.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetExpertSuiteUploadReviewContent",
+    "plane": "admin",
+    "resource": "expertSuiteUploadReviews.content.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/content",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDownloadExpertSuiteUploadReviewPackage",
+    "plane": "admin",
+    "resource": "expertSuiteUploadReviews.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/download",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/octet-stream"
+    ]
+  },
+  {
     "id": "openAPIListExpertSuites",
     "plane": "admin",
     "resource": "expertSuites.list",
@@ -1483,6 +1659,28 @@
     "idempotency": "none",
     "mode": "query",
     "media": []
+  },
+  {
+    "id": "openAPIGetExpertSuite",
+    "plane": "admin",
+    "resource": "expertSuites.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/expert-suites/{resourceId}",
+    "path": {
+      "resourceId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
   },
   {
     "id": "openAPIListForceLogoutTasks",
@@ -1813,7 +2011,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "none",
-    "mode": "none",
+    "mode": "query",
     "media": [
       "application/json"
     ]
@@ -1857,7 +2055,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "none",
-    "mode": "none",
+    "mode": "query",
     "media": []
   },
   {
@@ -2226,7 +2424,7 @@
     "status": 200,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
+    "idempotency": "optional",
     "mode": "body",
     "media": [
       "application/json"
@@ -2322,11 +2520,56 @@
     ]
   },
   {
+    "id": "openAPIWithdrawManagedAgentRelease",
+    "plane": "admin",
+    "resource": "managedAgents.releaseRequests.withdrawals.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/withdrawals",
+    "path": {
+      "id": "a/b ?",
+      "request_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "openAPIRequestManagedAgentRollback",
     "plane": "admin",
     "resource": "managedAgents.rollbackRequests.create",
     "method": "POST",
     "route": "/api/openapi/v1/managed-agents/{id}/rollback-requests",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIRequestManagedAgentPublish",
+    "plane": "admin",
+    "resource": "managedAgents.publishRequests.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agents/{id}/publish-requests",
     "path": {
       "id": "a/b ?"
     },
@@ -3213,7 +3456,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "none",
-    "mode": "body",
+    "mode": "grouped",
     "media": [
       "application/json"
     ]
@@ -3653,6 +3896,72 @@
     ]
   },
   {
+    "id": "openAPIGetSkillUploadReview",
+    "plane": "admin",
+    "resource": "skillUploadReviews.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/skill-upload-reviews/{reviewId}",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetSkillUploadReviewContent",
+    "plane": "admin",
+    "resource": "skillUploadReviews.content.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/skill-upload-reviews/{reviewId}/content",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDownloadSkillUploadReviewPackage",
+    "plane": "admin",
+    "resource": "skillUploadReviews.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/skill-upload-reviews/{reviewId}/download",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/octet-stream"
+    ]
+  },
+  {
     "id": "openAPIListSkills",
     "plane": "admin",
     "resource": "skills.list",
@@ -3735,6 +4044,28 @@
     "idempotency": "none",
     "mode": "query",
     "media": []
+  },
+  {
+    "id": "openAPIGetSkill",
+    "plane": "admin",
+    "resource": "skills.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/skills/{resourceId}",
+    "path": {
+      "resourceId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
   },
   {
     "id": "openAPIListTrustedDevicePolicies",
@@ -4399,6 +4730,1769 @@
     ]
   },
   {
+    "id": "openAPIListConnectorUploadReviews",
+    "plane": "admin",
+    "resource": "connectorUploadReviews.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/connector-upload-reviews",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetConnectorUploadReview",
+    "plane": "admin",
+    "resource": "connectorUploadReviews.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/connector-upload-reviews/{reviewId}",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDownloadConnectorUploadReviewPackage",
+    "plane": "admin",
+    "resource": "connectorUploadReviews.artifacts.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/connector-upload-reviews/{reviewId}/artifacts/{artifactId}/download",
+    "path": {
+      "reviewId": "a/b ?",
+      "artifactId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/octet-stream"
+    ]
+  },
+  {
+    "id": "openAPIDecideConnectorUploadReview",
+    "plane": "admin",
+    "resource": "connectorUploadReviews.decision",
+    "method": "POST",
+    "route": "/api/openapi/v1/connector-upload-reviews/{reviewId}/decision",
+    "path": {
+      "reviewId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListManagedEnvironments",
+    "plane": "admin",
+    "resource": "managedEnvironments.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreateManagedEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "optional",
+    "mode": "grouped",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListManagedEnvironmentChoices",
+    "plane": "admin",
+    "resource": "managedEnvironments.choices.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/choices",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetManagedEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUpdateManagedEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.update",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "grouped",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIArchiveManagedEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.archive",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments/{id}/archive",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "headers",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListEnvironmentArchives",
+    "plane": "admin",
+    "resource": "managedEnvironments.archives.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/{id}/archives",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUploadEnvironmentArchive",
+    "plane": "admin",
+    "resource": "managedEnvironments.archives.upload",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments/{id}/archives",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIPublishEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.publish",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments/{id}/publish",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetEnvironmentVerification",
+    "plane": "admin",
+    "resource": "managedEnvironments.verification.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/{id}/verification",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIVerifyEnvironment",
+    "plane": "admin",
+    "resource": "managedEnvironments.verify",
+    "method": "POST",
+    "route": "/api/openapi/v1/environments/{id}/verify",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 202,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListManagedEnvironmentVersions",
+    "plane": "admin",
+    "resource": "managedEnvironments.versions.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/{id}/versions",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetManagedEnvironmentVersion",
+    "plane": "admin",
+    "resource": "managedEnvironments.versions.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/environments/{id}/versions/{revision}",
+    "path": {
+      "id": "a/b ?",
+      "revision": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDownloadExpertSuitePackage",
+    "plane": "admin",
+    "resource": "expertSuitePackages.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/expert-suite-packages/{resourceId}/download",
+    "path": {
+      "resourceId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListManagedAgentFeaturePolicies",
+    "plane": "admin",
+    "resource": "managedAgentFeaturePolicies.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-feature-policies",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPISaveManagedAgentFeaturePolicy",
+    "plane": "admin",
+    "resource": "managedAgentFeaturePolicies.save",
+    "method": "PUT",
+    "route": "/api/openapi/v1/managed-agent-feature-policies",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMatchManagedAgentFeaturePolicy",
+    "plane": "admin",
+    "resource": "managedAgentFeaturePolicies.match",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-feature-policies/match",
+    "path": {},
+    "query": {
+      "user_id": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDeleteManagedAgentFeaturePolicy",
+    "plane": "admin",
+    "resource": "managedAgentFeaturePolicies.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/managed-agent-feature-policies/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {
+      "revision": 1
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": []
+  },
+  {
+    "id": "openAPIListManagedAgentTemplateReviews",
+    "plane": "admin",
+    "resource": "managedAgentTemplateReviews.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-template-reviews",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetManagedAgentTemplateReview",
+    "plane": "admin",
+    "resource": "managedAgentTemplateReviews.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-template-reviews/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIReviewManagedAgentTemplate",
+    "plane": "admin",
+    "resource": "managedAgentTemplateReviews.decisions.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agent-template-reviews/{id}/decisions",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListManagedAgentTemplates",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-templates",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreateManagedAgentTemplate",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agent-templates",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetManagedAgentTemplate",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/managed-agent-templates/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUpdateManagedAgentTemplate",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.update",
+    "method": "PUT",
+    "route": "/api/openapi/v1/managed-agent-templates/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPISetManagedAgentTemplateEnabled",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.enablement.update",
+    "method": "PUT",
+    "route": "/api/openapi/v1/managed-agent-templates/{id}/enablement",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIRequestManagedAgentTemplateOffline",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.offlineRequests.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agent-templates/{id}/offline-requests",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIRequestManagedAgentTemplatePublish",
+    "plane": "admin",
+    "resource": "managedAgentTemplates.publishRequests.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/managed-agent-templates/{id}/publish-requests",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIRenameMarketItem",
+    "plane": "admin",
+    "resource": "markets.enterprise.items.rename",
+    "method": "PATCH",
+    "route": "/api/openapi/v1/markets/enterprise/items/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetAnalyticsDashboardLatestDS",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.dashboard.latestDs.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/latest-ds",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetAnalyticsOrgOverview",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.dashboard.overview.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/overview",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {
+      "ds": "test",
+      "period": "cycle"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringListAnalyticsDepartmentUsage",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.usage.departments.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/departments",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {
+      "ds": "test",
+      "period": "cycle",
+      "department_id": []
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetAnalyticsUsageLatestDS",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.usage.latestDs.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/latest-ds",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringExportAnalyticsMemberUsage",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.usage.memberExport.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/member-export",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "text/csv"
+    ]
+  },
+  {
+    "id": "openAPIMeteringListAnalyticsMemberUsage",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.usage.members.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {
+      "ds": "test",
+      "period": "cycle"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetAnalyticsMemberDailyTrend",
+    "plane": "admin",
+    "resource": "meteringSources.analytics.usage.members.dailyTrend.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members/{user_id}/daily-trend",
+    "path": {
+      "metering_source": "a/b ?",
+      "user_id": "a/b ?"
+    },
+    "query": {
+      "ds": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringListIndividualQuotas",
+    "plane": "admin",
+    "resource": "meteringSources.individualQuotaConfigs.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringCreateIndividualQuota",
+    "plane": "admin",
+    "resource": "meteringSources.individualQuotaConfigs.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringDeleteIndividualQuota",
+    "plane": "admin",
+    "resource": "meteringSources.individualQuotaConfigs.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}",
+    "path": {
+      "metering_source": "a/b ?",
+      "user_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "none",
+    "media": []
+  },
+  {
+    "id": "openAPIMeteringGetIndividualQuota",
+    "plane": "admin",
+    "resource": "meteringSources.individualQuotaConfigs.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}",
+    "path": {
+      "metering_source": "a/b ?",
+      "user_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringUpdateIndividualQuota",
+    "plane": "admin",
+    "resource": "meteringSources.individualQuotaConfigs.update",
+    "method": "PATCH",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}",
+    "path": {
+      "metering_source": "a/b ?",
+      "user_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetMeteringPolicy",
+    "plane": "admin",
+    "resource": "meteringSources.meteringPolicy.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/metering-policy",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringGetQuotaBalance",
+    "plane": "admin",
+    "resource": "meteringSources.quotaBalance.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/quota-balance",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringListQuotaPolicies",
+    "plane": "admin",
+    "resource": "meteringSources.quotaPolicies.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringCreateQuotaPolicy",
+    "plane": "admin",
+    "resource": "meteringSources.quotaPolicies.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringDeleteQuotaPolicy",
+    "plane": "admin",
+    "resource": "meteringSources.quotaPolicies.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}",
+    "path": {
+      "metering_source": "a/b ?",
+      "policyId": "a/b ?"
+    },
+    "query": {
+      "revision": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "query",
+    "media": []
+  },
+  {
+    "id": "openAPIMeteringUpdateQuotaPolicy",
+    "plane": "admin",
+    "resource": "meteringSources.quotaPolicies.update",
+    "method": "PATCH",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}",
+    "path": {
+      "metering_source": "a/b ?",
+      "policyId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMeteringBatchUserQuotas",
+    "plane": "admin",
+    "resource": "meteringSources.resolvedUserQuotaQueries.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/metering-sources/{metering_source}/resolved-user-quota-queries",
+    "path": {
+      "metering_source": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetPublicationRequest",
+    "plane": "admin",
+    "resource": "pages.publicationRequests.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}",
+    "path": {
+      "page_id": "a/b ?",
+      "approval_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIApprovePublicationRequest",
+    "plane": "admin",
+    "resource": "pages.publicationRequests.approvals.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/approvals",
+    "path": {
+      "page_id": "a/b ?",
+      "approval_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListPublicationRequestFiles",
+    "plane": "admin",
+    "resource": "pages.publicationRequests.files.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/files",
+    "path": {
+      "page_id": "a/b ?",
+      "approval_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreatePublicationRequestPreview",
+    "plane": "admin",
+    "resource": "pages.publicationRequests.previews.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/previews",
+    "path": {
+      "page_id": "a/b ?",
+      "approval_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIRejectPublicationRequest",
+    "plane": "admin",
+    "resource": "pages.publicationRequests.rejections.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/rejections",
+    "path": {
+      "page_id": "a/b ?",
+      "approval_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListPublicationPolicies",
+    "plane": "admin",
+    "resource": "publicationPolicies.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/publication-policies",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreatePublicationPolicy",
+    "plane": "admin",
+    "resource": "publicationPolicies.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/publication-policies",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDeletePublicationPolicy",
+    "plane": "admin",
+    "resource": "publicationPolicies.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/publication-policies/{policy_id}",
+    "path": {
+      "policy_id": "a/b ?"
+    },
+    "query": {
+      "expected_revision": 1
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": []
+  },
+  {
+    "id": "openAPIGetPublicationPolicy",
+    "plane": "admin",
+    "resource": "publicationPolicies.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/publication-policies/{policy_id}",
+    "path": {
+      "policy_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUpdatePublicationPolicy",
+    "plane": "admin",
+    "resource": "publicationPolicies.update",
+    "method": "PUT",
+    "route": "/api/openapi/v1/publication-policies/{policy_id}",
+    "path": {
+      "policy_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetPublicationPolicyMatch",
+    "plane": "admin",
+    "resource": "publicationPolicyMatches.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/publication-policy-matches",
+    "path": {},
+    "query": {
+      "user_id": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListPublicationRequests",
+    "plane": "admin",
+    "resource": "publicationRequests.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/publication-requests",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetQuotaCalendar",
+    "plane": "admin",
+    "resource": "quota.resetCalendar.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/quota/reset-calendar",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUpdateQuotaCalendar",
+    "plane": "admin",
+    "resource": "quota.resetCalendar.update",
+    "method": "PUT",
+    "route": "/api/openapi/v1/quota/reset-calendar",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIPreviewQuotaCalendar",
+    "plane": "admin",
+    "resource": "quota.resetCalendar.preview",
+    "method": "POST",
+    "route": "/api/openapi/v1/quota/reset-calendar/preview",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetSessionTrace",
+    "plane": "admin",
+    "resource": "sessionTraces.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/session-traces",
+    "path": {},
+    "query": {
+      "user_id": "test",
+      "session_id": "test",
+      "turn_id": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDownloadSkillPackage",
+    "plane": "admin",
+    "resource": "skillPackages.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/skill-packages/{resourceId}/download",
+    "path": {
+      "resourceId": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListSpacePolicies",
+    "plane": "admin",
+    "resource": "spacePolicyGroups.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/space-policy-groups",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPISaveSpacePolicy",
+    "plane": "admin",
+    "resource": "spacePolicyGroups.save",
+    "method": "PUT",
+    "route": "/api/openapi/v1/space-policy-groups",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDeleteSpacePolicy",
+    "plane": "admin",
+    "resource": "spacePolicyGroups.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/space-policy-groups/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {
+      "revision": 1
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": []
+  },
+  {
+    "id": "openAPIGetSpacePolicyMatch",
+    "plane": "admin",
+    "resource": "spacePolicyMatches.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/space-policy-matches",
+    "path": {},
+    "query": {
+      "employee_id": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListOrganizationSpaces",
+    "plane": "admin",
+    "resource": "spaces.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/spaces",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreateSpaceForEmployee",
+    "plane": "admin",
+    "resource": "spaces.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/spaces",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIListWebPolicyGroups",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.list",
+    "method": "GET",
+    "route": "/api/openapi/v1/web-access/policy-groups",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPICreateWebPolicyGroup",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.create",
+    "method": "POST",
+    "route": "/api/openapi/v1/web-access/policy-groups",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIMatchWebPolicyGroup",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.match",
+    "method": "POST",
+    "route": "/api/openapi/v1/web-access/policy-groups/match",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIDeleteWebPolicyGroup",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/v1/web-access/policy-groups/{group_id}",
+    "path": {
+      "group_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIGetWebPolicyGroup",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/v1/web-access/policy-groups/{group_id}",
+    "path": {
+      "group_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "openAPIUpdateWebPolicyGroup",
+    "plane": "admin",
+    "resource": "webAccess.policyGroups.update",
+    "method": "PATCH",
+    "route": "/api/openapi/v1/web-access/policy-groups/{group_id}",
+    "path": {
+      "group_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "list-sessions",
     "plane": "app",
     "resource": "native.sessions.list",
@@ -4432,7 +6526,7 @@
     "status": 202,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
+    "idempotency": "optional",
     "mode": "body",
     "media": [
       "application/json"
@@ -4495,7 +6589,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "none",
-    "mode": "none",
+    "mode": "query",
     "media": [
       "application/json"
     ]
@@ -4776,7 +6870,7 @@
     "status": 202,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
+    "idempotency": "optional",
     "mode": "body",
     "media": [
       "application/json"
@@ -4903,6 +6997,28 @@
     "path": {
       "session_id": "a/b ?",
       "turn_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "update-read-position",
+    "plane": "app",
+    "resource": "native.sessions.readPosition.update",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/sessions/{session_id}/read-position",
+    "path": {
+      "session_id": "a/b ?"
     },
     "query": {},
     "headers": {},
@@ -6098,6 +8214,130 @@
     ]
   },
   {
+    "id": "appListPersonalSkills",
+    "plane": "app",
+    "resource": "aiAssets.personalSkills.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/ai-assets/personal-skills",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appCreatePersonalSkill",
+    "plane": "app",
+    "resource": "aiAssets.personalSkills.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/ai-assets/personal-skills",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appUploadPersonalSkill",
+    "plane": "app",
+    "resource": "aiAssets.personalSkills.uploadCredentials.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/ai-assets/personal-skills/upload-credentials",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "required",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appDeletePersonalSkill",
+    "plane": "app",
+    "resource": "aiAssets.personalSkills.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/app/v1/ai-assets/personal-skills/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {
+      "expected_revision": 1
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": []
+  },
+  {
+    "id": "appGetPersonalSkill",
+    "plane": "app",
+    "resource": "aiAssets.personalSkills.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/ai-assets/personal-skills/{id}",
+    "path": {
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appQueryAIAssetUpdates",
+    "plane": "app",
+    "resource": "aiAssets.updates.query",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/ai-assets/updates/query",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "appListBillingHistory",
     "plane": "app",
     "resource": "billings.list",
@@ -6132,7 +8372,7 @@
     "stream": false,
     "managed": false,
     "idempotency": "none",
-    "mode": "none",
+    "mode": "query",
     "media": [
       "application/json"
     ]
@@ -6530,6 +8770,29 @@
     "media": []
   },
   {
+    "id": "app-post-artifacts-resource_type-resource_id-access",
+    "plane": "app",
+    "resource": "drive.artifacts.access.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/artifacts/{resource_type}/{resource_id}/access",
+    "path": {
+      "resource_type": "a/b ?",
+      "resource_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "app-post-copy-path",
     "plane": "app",
     "resource": "drive.copy",
@@ -6922,6 +9185,485 @@
     ]
   },
   {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/search",
+    "plane": "app",
+    "resource": "drive.collab.entries.search",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/search",
+    "path": {
+      "space": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id",
+    "plane": "app",
+    "resource": "drive.collab.entries.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/download",
+    "plane": "app",
+    "resource": "drive.collab.entries.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/download",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/learning",
+    "plane": "app",
+    "resource": "drive.collab.entries.learning.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/learning",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/preview",
+    "plane": "app",
+    "resource": "drive.collab.entries.preview.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/entries/:id/preview/refresh",
+    "plane": "app",
+    "resource": "drive.collab.entries.preview.refresh",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview/refresh",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/entries",
+    "plane": "app",
+    "resource": "drive.collab.entries.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {
+      "path": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/copy",
+    "plane": "app",
+    "resource": "drive.collab.entries.copy",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/copy",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/delete",
+    "plane": "app",
+    "resource": "drive.collab.entries.delete",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/delete",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": []
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/move",
+    "plane": "app",
+    "resource": "drive.collab.entries.move",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/move",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.DELETE./api/openapi/app/v1/drive/collab/:space/uploads/:id",
+    "plane": "app",
+    "resource": "drive.collab.uploads.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": []
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/uploads/:id",
+    "plane": "app",
+    "resource": "drive.collab.uploads.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/uploads/:id/complete",
+    "plane": "app",
+    "resource": "drive.collab.uploads.complete",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}/complete",
+    "path": {
+      "space": "a/b ?",
+      "id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/uploads",
+    "plane": "app",
+    "resource": "drive.collab.uploads.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/uploads",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/directories",
+    "plane": "app",
+    "resource": "drive.collab.directories.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/directories",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/directories/children",
+    "plane": "app",
+    "resource": "drive.collab.directories.children.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/directories/children",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {
+      "path": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/files/download",
+    "plane": "app",
+    "resource": "drive.collab.files.download.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/files/download",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {
+      "path": "test"
+    },
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/imports",
+    "plane": "app",
+    "resource": "drive.collab.imports.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/imports",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 201,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/links",
+    "plane": "app",
+    "resource": "drive.collab.links.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/drive/collab/{space}/{collection}/links",
+    "path": {
+      "space": "a/b ?",
+      "collection": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "app-get-recent-accesses",
+    "plane": "app",
+    "resource": "drive.recentAccesses.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/drive/recent-accesses",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "app-delete-recent-accesses-resource_type-resource_id",
+    "plane": "app",
+    "resource": "drive.recentAccesses.delete",
+    "method": "DELETE",
+    "route": "/api/openapi/app/v1/drive/recent-accesses/{resource_type}/{resource_id}",
+    "path": {
+      "resource_type": "a/b ?",
+      "resource_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 204,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": []
+  },
+  {
     "id": "appCreateFeedback",
     "plane": "app",
     "resource": "feedback.create",
@@ -7024,6 +9766,26 @@
     ]
   },
   {
+    "id": "appClaudePreflightAgent",
+    "plane": "app",
+    "resource": "agents.preflight",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/agents/preflight",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
     "id": "appClaudeListSessions",
     "plane": "app",
     "resource": "sessions.list",
@@ -7057,7 +9819,7 @@
     "status": 200,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
+    "idempotency": "optional",
     "mode": "body",
     "media": [
       "application/json"
@@ -7167,7 +9929,7 @@
     "status": 200,
     "stream": false,
     "managed": false,
-    "idempotency": "none",
+    "idempotency": "optional",
     "mode": "body",
     "media": [
       "application/json"
@@ -7193,6 +9955,282 @@
     "mode": "query",
     "media": [
       "text/event-stream"
+    ]
+  },
+  {
+    "id": "appClaudeListPinnedSessions",
+    "plane": "app",
+    "resource": "sessions.pinned.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/sessions/pinned",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeListRecentSessions",
+    "plane": "app",
+    "resource": "sessions.recent.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/sessions/recent",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appManagedReadPosition",
+    "plane": "app",
+    "resource": "sessions.readPosition.update",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/read-position",
+    "path": {
+      "session_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeListDeploymentRuns",
+    "plane": "app",
+    "resource": "deploymentRuns.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployment_runs",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeGetDeploymentRun",
+    "plane": "app",
+    "resource": "deploymentRuns.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployment_runs/{deployment_run_id}",
+    "path": {
+      "deployment_run_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeListDeployments",
+    "plane": "app",
+    "resource": "deployments.list",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "query",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeCreateDeployment",
+    "plane": "app",
+    "resource": "deployments.create",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments",
+    "path": {},
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeGetDeployment",
+    "plane": "app",
+    "resource": "deployments.retrieve",
+    "method": "GET",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeUpdateDeployment",
+    "plane": "app",
+    "resource": "deployments.update",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": {},
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "body",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeArchiveDeployment",
+    "plane": "app",
+    "resource": "deployments.archive",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/archive",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudePauseDeployment",
+    "plane": "app",
+    "resource": "deployments.pause",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/pause",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeRunDeployment",
+    "plane": "app",
+    "resource": "deployments.run",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/run",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "optional",
+    "mode": "none",
+    "media": [
+      "application/json"
+    ]
+  },
+  {
+    "id": "appClaudeUnpauseDeployment",
+    "plane": "app",
+    "resource": "deployments.unpause",
+    "method": "POST",
+    "route": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/unpause",
+    "path": {
+      "deployment_id": "a/b ?"
+    },
+    "query": {},
+    "headers": {},
+    "body": null,
+    "response": {},
+    "status": 200,
+    "stream": false,
+    "managed": false,
+    "idempotency": "none",
+    "mode": "none",
+    "media": [
+      "application/json"
     ]
   }
 ]
